@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email vlad@submitator.com with what you found and how to reproduce it. Please do not open a
+Email product@submitgenie.com with what you found and how to reproduce it. Please do not open a
 public issue, and give us the time to ship a fix before you publish anything. You get an answer
 by email.
 
@@ -27,7 +27,7 @@ test key.
 `test-rfc8032-1` is the key of RFC 8032 section 7.1, TEST 1: public on purpose, so anyone can
 check the test vector (`test/fixtures/contract-v1/vector.json`). The package accepts a key it
 does not pin only through the `publicKeys` option, and refuses that option for our production API:
-no `apiUrl`, or any `apiUrl` on `api.submitator.com` (with a path, a port or a trailing dot too).
+no `apiUrl`, or any `apiUrl` on `api.submitgenie.com` (with a path, a port or a trailing dot too).
 
 ## What the package trusts, and what it does not
 

@@ -1,5 +1,5 @@
 // A project whose wall has a bad signature: brokenWall is null, the page still works.
-import { fetchWall } from "@submitator/badges";
+import { fetchWall } from "@submitgenie/badges";
 
 export async function load() {
   return {

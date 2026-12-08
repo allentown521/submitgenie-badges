@@ -3,7 +3,7 @@
 // Bun and Deno, worker.mjs in workerd. `pkg` is the built package's core
 // (dist/index.js); `context` comes from context.mjs.
 
-const UA_DOCS = "+https://submitator.com/badge-package";
+const UA_DOCS = "+https://submitgenie.com/badge-package";
 
 function fail(message) {
   throw new Error(message);
@@ -156,7 +156,7 @@ export async function runChecks(pkg, context) {
   await check("every wall request carries the contract's User-Agent for this runtime", async () => {
     const requests = await mockRequests();
     if (requests.length === 0) fail("no requests recorded");
-    const expected = `submitator-badges/${pkg.VERSION} (${runtime}; ${UA_DOCS})`;
+    const expected = `submitgenie-badges/${pkg.VERSION} (${runtime}; ${UA_DOCS})`;
     for (const request of requests) {
       same(request.userAgent, expected, "User-Agent");
       same(request.accept, "application/json", "Accept");

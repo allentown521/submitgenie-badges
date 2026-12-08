@@ -1,15 +1,15 @@
 // The React snippets of the README (contract/README.snippets.md), type-checked
 // as a customer's project sees them: package-name imports resolved through
-// the exports map to dist/, and SubmitatorBadges, an async Server Component,
+// the exports map to dist/, and SubmitGenieBadges, an async Server Component,
 // used as JSX. lint:package runs this after the build (tsconfig.types.json).
-import { fetchWall, type Wall } from "@submitator/badges";
-import { BadgeWall, SubmitatorBadges } from "@submitator/badges/react";
+import { fetchWall, type Wall } from "@submitgenie/badges";
+import { BadgeWall, SubmitGenieBadges } from "@submitgenie/badges/react";
 
 // Next.js (App Router)
 export function Home() {
   return (
     <footer>
-      <SubmitatorBadges project="YOUR_PROJECT_ID" />
+      <SubmitGenieBadges project="YOUR_PROJECT_ID" />
     </footer>
   );
 }
@@ -17,7 +17,7 @@ export function Home() {
 // Next.js 16 with cacheComponents (cacheLife comes from next/cache in the snippet)
 export async function Badges() {
   "use cache";
-  return <SubmitatorBadges project="YOUR_PROJECT_ID" />;
+  return <SubmitGenieBadges project="YOUR_PROJECT_ID" />;
 }
 
 // Next.js (Pages Router)
@@ -37,8 +37,8 @@ export function PagesHome({ wall }: { wall: Wall | null }) {
 export function Variants() {
   return (
     <>
-      <SubmitatorBadges project="YOUR_PROJECT_ID" layout="row" />
-      <SubmitatorBadges
+      <SubmitGenieBadges project="YOUR_PROJECT_ID" layout="row" />
+      <SubmitGenieBadges
         project="YOUR_PROJECT_ID"
         apiUrl="http://localhost:3001"
         publicKeys={{ "test-rfc8032-1": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo" }}
@@ -54,7 +54,7 @@ export function Misuse() {
       {/* @ts-expect-error: layout is marquee or row */}
       <BadgeWall wall={null} layout="grid" />
       {/* @ts-expect-error: project is required */}
-      <SubmitatorBadges />
+      <SubmitGenieBadges />
     </>
   );
 }

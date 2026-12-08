@@ -1,5 +1,5 @@
 // A project whose wall has a bad signature: { wall: null }, and the page still works.
-import { fetchWall } from "@submitator/badges";
+import { fetchWall } from "@submitgenie/badges";
 
 export default defineEventHandler(async () => ({
   wall: await fetchWall({

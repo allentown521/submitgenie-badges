@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { experimental_AstroContainer } from "astro/container";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { BadgeWall, SubmitatorBadges } from "../../astro/index.js";
+import { BadgeWall, SubmitGenieBadges } from "../../astro/index.js";
 import { selfLink } from "../../scripts/fixture-cases.mjs";
 import { signWithTestKey } from "../../scripts/write-fixtures.mjs";
 import { parseWall } from "../../src/parse.js";
@@ -65,10 +65,10 @@ describe("attribute escaping", () => {
   });
 });
 
-describe("SubmitatorBadges", () => {
+describe("SubmitGenieBadges", () => {
   const API = "http://localhost:3001";
   const FETCHED = "5c6d7e8f-1a2b-4c3d-9e0f-a1b2c3d4e5f6";
-  const SLOTS = Symbol.for("submitator.badges.slots.v1");
+  const SLOTS = Symbol.for("submitgenie.badges.slots.v1");
   const userAgents: Array<string | null> = [];
   let status = 200;
 
@@ -113,7 +113,7 @@ describe("SubmitatorBadges", () => {
   });
 
   test("renders the wall it fetched, with layout, class and nonce", async () => {
-    const html = await container.renderToString(SubmitatorBadges, {
+    const html = await container.renderToString(SubmitGenieBadges, {
       props: props({ layout: "row", class: "footer-badges", nonce: "n0nce" }),
     });
     const root = wallRoot(html);
@@ -123,22 +123,22 @@ describe("SubmitatorBadges", () => {
   });
 
   test("names astro in the User-Agent", async () => {
-    await container.renderToString(SubmitatorBadges, { props: props() });
+    await container.renderToString(SubmitGenieBadges, { props: props() });
     expect(userAgents).toEqual([
       expect.stringMatching(
-        /^submitator-badges\/\S+ \(astro; \+https:\/\/submitator\.com\/badge-package\)$/,
+        /^submitgenie-badges\/\S+ \(astro; \+https:\/\/submitgenie\.com\/badge-package\)$/,
       ),
     ]);
   });
 
   test("an explicit framework wins", async () => {
-    await container.renderToString(SubmitatorBadges, { props: props({ framework: "other" }) });
+    await container.renderToString(SubmitGenieBadges, { props: props({ framework: "other" }) });
     expect(userAgents[0]).toMatch(/ \(other; \+https:/);
   });
 
   test("renders nothing when there is no wall", async () => {
     status = 503;
-    const html = await container.renderToString(SubmitatorBadges, { props: props() });
+    const html = await container.renderToString(SubmitGenieBadges, { props: props() });
     expect(visible(html)).toBe("");
   });
 });

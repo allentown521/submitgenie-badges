@@ -7,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, inject, test, vi } from "vites
 import { EXPIRES_AT, ISSUED_AT, NOW, PROJECT, selfLink } from "../../scripts/fixture-cases.mjs";
 import { signWithTestKey } from "../../scripts/write-fixtures.mjs";
 import { parseWall } from "../../src/parse.js";
-import { BadgeWall, SubmitatorBadges } from "../../src/react.js";
-import type { SubmitatorBadgesProps } from "../../src/react.js";
+import { BadgeWall, SubmitGenieBadges } from "../../src/react.js";
+import type { SubmitGenieBadgesProps } from "../../src/react.js";
 import { testKeys } from "../support/fixtures.js";
 import { attr, describeWallRendering, elementsOf, visible, wallRoot } from "../support/render.js";
 
@@ -73,10 +73,10 @@ describe("inline styles", () => {
   });
 });
 
-describe("SubmitatorBadges", () => {
+describe("SubmitGenieBadges", () => {
   const API = "http://localhost:3001";
   const FETCHED = "3f1b6c2a-9d4e-4f70-8a15-6b2c7d9e0f11";
-  const SLOTS = Symbol.for("submitator.badges.slots.v1");
+  const SLOTS = Symbol.for("submitgenie.badges.slots.v1");
   const requests: Array<{ url: string; userAgent: string | null; revalidate: unknown }> = [];
   let status = 200;
 
@@ -104,7 +104,7 @@ describe("SubmitatorBadges", () => {
           userAgent: headers.get("user-agent"),
           revalidate: init.next?.revalidate,
         });
-        if (url.startsWith("data:")) return new Response("submitator-wall");
+        if (url.startsWith("data:")) return new Response("submitgenie-wall");
         return status === 200
           ? new Response(envelope(), { headers: { "content-type": "application/json" } })
           : new Response(null, { status, headers: { "retry-after": "300" } });
@@ -114,7 +114,7 @@ describe("SubmitatorBadges", () => {
     vi.stubGlobal("fetch", fake);
   }
 
-  const props = (extra: Partial<SubmitatorBadgesProps> = {}): SubmitatorBadgesProps => ({
+  const props = (extra: Partial<SubmitGenieBadgesProps> = {}): SubmitGenieBadgesProps => ({
     project: FETCHED,
     apiUrl: API,
     publicKeys: testKeys(),
@@ -134,7 +134,7 @@ describe("SubmitatorBadges", () => {
 
   test("renders the wall it fetched, with layout, class and nonce", async () => {
     stubFetch();
-    const element = await SubmitatorBadges(
+    const element = await SubmitGenieBadges(
       props({ layout: "row", className: "footer-badges", nonce: "n0nce" }),
     );
     const root = wallRoot(server.renderToString(element!));
@@ -145,17 +145,17 @@ describe("SubmitatorBadges", () => {
 
   test("names react in the User-Agent outside Next.js", async () => {
     stubFetch();
-    await SubmitatorBadges(props());
+    await SubmitGenieBadges(props());
     expect(requests.map((request) => request.userAgent)).toEqual([
       expect.stringMatching(
-        /^submitator-badges\/\S+ \(react; \+https:\/\/submitator\.com\/badge-package\)$/,
+        /^submitgenie-badges\/\S+ \(react; \+https:\/\/submitgenie\.com\/badge-package\)$/,
       ),
     ]);
   });
 
   test("names next in the User-Agent under Next.js, and marks the page lifetime", async () => {
     stubFetch(true);
-    await SubmitatorBadges(props());
+    await SubmitGenieBadges(props());
     expect(requests.map((request) => [request.url.split(":")[0], request.revalidate])).toEqual([
       ["data", 60],
       ["http", 60],
@@ -165,7 +165,7 @@ describe("SubmitatorBadges", () => {
 
   test("an explicit framework wins", async () => {
     stubFetch(true);
-    await SubmitatorBadges(props({ framework: "other" }));
+    await SubmitGenieBadges(props({ framework: "other" }));
     expect(requests.find((request) => request.url.startsWith("http"))?.userAgent).toMatch(
       / \(other; \+https:/,
     );
@@ -174,18 +174,18 @@ describe("SubmitatorBadges", () => {
   test("renders nothing when there is no wall", async () => {
     status = 503;
     stubFetch();
-    expect(await SubmitatorBadges(props())).toBeNull();
+    expect(await SubmitGenieBadges(props())).toBeNull();
   });
 
   test("renders nothing for an invalid project, without fetching", async () => {
     stubFetch();
-    expect(await SubmitatorBadges(props({ project: "not-a-uuid" }))).toBeNull();
+    expect(await SubmitGenieBadges(props({ project: "not-a-uuid" }))).toBeNull();
     expect(requests).toEqual([]);
   });
 
   test.runIf(major >= 19)("renders as an async component in React's server renderer", async () => {
     stubFetch();
-    const stream = await server.renderToReadableStream(createElement(SubmitatorBadges, props()));
+    const stream = await server.renderToReadableStream(createElement(SubmitGenieBadges, props()));
     const html = await new Response(stream).text();
     expect(visible(html)).toContain(`data-sbm-ref="${FETCHED}"`);
   });

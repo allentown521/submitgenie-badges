@@ -259,7 +259,7 @@ describe("what passes as sent", () => {
   test("allows both markers on the self badge", () => {
     const a = {
       t: "a",
-      a: { href: `https://submitator.com?ref=${PROJECT}`, "data-badge-ref": PROJECT },
+      a: { href: `https://submitgenie.com?ref=${PROJECT}`, "data-badge-ref": PROJECT },
       c: ["x"],
     };
     expect(checkBadge({ kind: "self", id: "self", tree: [a] }).ok).toBe(true);

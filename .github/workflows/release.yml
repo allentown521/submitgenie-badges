@@ -54,7 +54,7 @@ jobs:
         run: |
           npm pack
           npm run pack:check
-          echo "tarball=submitator-badges-${GITHUB_REF_NAME#v}.tgz" >> "$GITHUB_OUTPUT"
+          echo "tarball=submitgenie-badges-${GITHUB_REF_NAME#v}.tgz" >> "$GITHUB_OUTPUT"
       - run: npm run test:smoke
       # The version is staged, not published. The owner approves it on
       # npmjs.com (the package, Staged Packages tab, Approve, then 2FA) or with
@@ -65,8 +65,8 @@ jobs:
           TARBALL: ${{ steps.pack.outputs.tarball }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          if npm view "@submitator/badges@$version" version > /dev/null 2>&1; then
-            echo "::notice::@submitator/badges@$version is already on npm: nothing to stage."
+          if npm view "@submitgenie/badges@$version" version > /dev/null 2>&1; then
+            echo "::notice::@submitgenie/badges@$version is already on npm: nothing to stage."
             exit 0
           fi
           npm stage publish "./$TARBALL" --access public --tag "$(node scripts/dist-tag.mjs)"

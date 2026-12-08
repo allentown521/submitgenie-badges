@@ -1,7 +1,7 @@
 # Shared fixtures of wall contract v1
 
 CONTRACT.md (repo root) is the canon. These files are shared by the package
-(`@submitator/badges`) and the server (submitator-backend, which vendors them
+(`@submitgenie/badges`) and the server (submitgenie-backend, which vendors them
 into `test/fixtures/badge_wall_v1/`). Every id and URL here is synthetic.
 
 ## vector.json

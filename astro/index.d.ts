@@ -12,8 +12,8 @@ export interface BadgeWallProps {
   nonce?: string | undefined;
 }
 
-/** Props of SubmitatorBadges: the options of fetchWall and of BadgeWall. */
-export interface SubmitatorBadgesProps extends FetchWallOptions {
+/** Props of SubmitGenieBadges: the options of fetchWall and of BadgeWall. */
+export interface SubmitGenieBadgesProps extends FetchWallOptions {
   /** `marquee` (the default, from 3 badges up) or `row`. */
   layout?: Layout | undefined;
   /** Extra classes for the wall's root element. */
@@ -34,4 +34,4 @@ export declare function BadgeWall(props: BadgeWallProps): any;
  * when there is no wall to show. Pages that Astro prerenders change only
  * when you rebuild.
  */
-export declare function SubmitatorBadges(props: SubmitatorBadgesProps): any;
+export declare function SubmitGenieBadges(props: SubmitGenieBadgesProps): any;

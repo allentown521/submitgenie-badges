@@ -1,7 +1,7 @@
 // "Any other Node server" from the README, with the local backend options:
 // the mock wall server and its test key instead of the production defaults.
 import { createServer } from "node:http";
-import { fetchWall, wallToHtml } from "@submitator/badges";
+import { fetchWall, wallToHtml } from "@submitgenie/badges";
 
 const API_URL = "http://127.0.0.1:4010";
 const PUBLIC_KEYS = { "test-rfc8032-1": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo" };

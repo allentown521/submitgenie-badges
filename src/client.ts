@@ -247,7 +247,7 @@ function envelopeFields(body: unknown): Memo | null {
 }
 
 const HINTS: Record<string, string> = {
-  key: "update @submitator/badges, or check apiUrl and publicKeys",
+  key: "update @submitgenie/badges, or check apiUrl and publicKeys",
   crypto: "render the badges from Node.js 20.9+, Bun, Deno or Cloudflare Workers",
 };
 
@@ -678,7 +678,7 @@ export function createClient(
   };
 }
 
-const STORE = Symbol.for("submitator.badges.slots.v1");
+const STORE = Symbol.for("submitgenie.badges.slots.v1");
 
 /** The memory every copy of the package in this process shares (bundler duplicates, HMR). */
 function sharedSlots(): Map<string, Slot> {

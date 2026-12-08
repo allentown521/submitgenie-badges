@@ -48,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
-          path: submitator-badges-*.tgz
+          path: submitgenie-badges-*.tgz
           if-no-files-found: error
 
   runtimes:
@@ -91,7 +91,7 @@ jobs:
       - name: Unpack
         run: |
           mkdir unpacked
-          tar -xzf submitator-badges-*.tgz -C unpacked
+          tar -xzf submitgenie-badges-*.tgz -C unpacked
       - run: node test/smoke/run.mjs --runtime ${{ matrix.runtime }} --package unpacked/package
 
   examples:
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: package
-      - run: node examples/run-example.mjs ${{ matrix.app }} --tarball "$(ls submitator-badges-*.tgz)" --save-page
+      - run: node examples/run-example.mjs ${{ matrix.app }} --tarball "$(ls submitgenie-badges-*.tgz)" --save-page
       # The served homepage, for the backend's checks (test/fixtures/badge_wall_v1/pages there).
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -186,4 +186,4 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: package
-      - run: node examples/run-example.mjs ${{ matrix.app }} --tarball "$(ls submitator-badges-*.tgz)" --latest
+      - run: node examples/run-example.mjs ${{ matrix.app }} --tarball "$(ls submitgenie-badges-*.tgz)" --latest

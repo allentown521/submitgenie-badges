@@ -1,4 +1,4 @@
-// The core of @submitator/badges. Framework adapters live in /react, /vue,
+// The core of @submitgenie/badges. Framework adapters live in /react, /vue,
 // /svelte and /astro; every one of them renders what layoutWall returns.
 
 export { DEFAULT_API_URL } from "./brand.js";

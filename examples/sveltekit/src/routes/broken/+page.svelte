@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BadgeWall } from "@submitator/badges/svelte";
+  import { BadgeWall } from "@submitgenie/badges/svelte";
 
   let { data } = $props();
 </script>

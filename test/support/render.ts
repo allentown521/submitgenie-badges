@@ -327,7 +327,7 @@ export function describeWallRendering(adapter: Adapter): void {
       const { originals } = partsOf(wallRoot(await render(retail)));
       const self = anchorsIn(originals).filter((a) => attr(a, "data-sbm-ref") === retail.project);
       expect(self.map((a) => attr(a, "href"))).toEqual([
-        `https://submitator.com?ref=${retail.project}`,
+        `https://submitgenie.com?ref=${retail.project}`,
       ]);
     });
 

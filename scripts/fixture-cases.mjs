@@ -32,11 +32,11 @@ export function selfPill(project = PROJECT) {
       {
         t: "a",
         a: {
-          href: `https://submitator.com?ref=${project}`,
+          href: `https://submitgenie.com?ref=${project}`,
           "data-sbm-ref": project,
           target: "_blank",
           rel: "noopener noreferrer",
-          title: "Featured on Submitator",
+          title: "Featured on SubmitGenie",
         },
         s: [
           ["text-decoration", "none"],
@@ -124,11 +124,11 @@ export function selfLink(project = PROJECT) {
       {
         t: "a",
         a: {
-          href: `https://submitator.com?ref=${project}`,
+          href: `https://submitgenie.com?ref=${project}`,
           "data-sbm-ref": project,
           target: "_blank",
           rel: "noopener noreferrer",
-          title: "Featured on Submitator",
+          title: "Featured on SubmitGenie",
         },
         c: ["Featured on SUBMITATOR"],
       },

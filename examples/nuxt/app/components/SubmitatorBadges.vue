@@ -1,8 +1,8 @@
-<!-- components/SubmitatorBadges.vue: render it in your homepage footer -->
+<!-- components/SubmitGenieBadges.vue: render it in your homepage footer -->
 <script setup lang="ts">
-import { BadgeWall } from "@submitator/badges/vue";
+import { BadgeWall } from "@submitgenie/badges/vue";
 
-const { data } = await useFetch("/api/submitator-badges");
+const { data } = await useFetch("/api/submitgenie-badges");
 </script>
 
 <template>

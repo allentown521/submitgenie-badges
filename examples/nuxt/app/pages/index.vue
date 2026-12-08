@@ -3,6 +3,6 @@
     <h1>Nuxt example</h1>
   </main>
   <footer>
-    <SubmitatorBadges />
+    <SubmitGenieBadges />
   </footer>
 </template>

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@submitator/badges` are listed here. The package follows
+All notable changes to `@submitgenie/badges` are listed here. The package follows
 [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
@@ -17,9 +17,9 @@ The first release.
   wait of up to 2 seconds (`timeout`) only when nothing is in memory, one request at a time, 30
   seconds of rest after a failure (or what `Retry-After` asks, up to 10 minutes), and the last
   good wall kept until it expires. Never throws; returns `null` in a browser.
-- Framework adapters, with named exports only: `@submitator/badges/react` (`BadgeWall`,
-  `SubmitatorBadges`), `@submitator/badges/vue` (`BadgeWall`), `@submitator/badges/svelte`
-  (`BadgeWall`, Svelte 5 source) and `@submitator/badges/astro` (`BadgeWall`, `SubmitatorBadges`,
+- Framework adapters, with named exports only: `@submitgenie/badges/react` (`BadgeWall`,
+  `SubmitGenieBadges`), `@submitgenie/badges/vue` (`BadgeWall`), `@submitgenie/badges/svelte`
+  (`BadgeWall`, Svelte 5 source) and `@submitgenie/badges/astro` (`BadgeWall`, `SubmitGenieBadges`,
   Astro source). Each renders nothing for a null or missing wall.
 - `wallToHtml` for any other server: one line of HTML with every value escaped.
 - Two layouts: `marquee` (the default from 3 badges: CSS-only motion that pauses on hover and

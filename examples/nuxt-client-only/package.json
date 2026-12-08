@@ -9,7 +9,7 @@
     "start": "node .output/server/index.mjs"
   },
   "dependencies": {
-    "@submitator/badges": "file:../.pack/submitator-badges.tgz",
+    "@submitgenie/badges": "file:../.pack/submitgenie-badges.tgz",
     "nuxt": "4.6.3",
     "vue": "3.5.44"
   }

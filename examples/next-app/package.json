@@ -2,13 +2,13 @@
   "name": "example-next-app",
   "version": "0.0.0",
   "private": true,
-  "description": "@submitator/badges in the Next.js App Router: SubmitatorBadges in a Server Component.",
+  "description": "@submitgenie/badges in the Next.js App Router: SubmitGenieBadges in a Server Component.",
   "scripts": {
     "build": "next build",
     "start": "next start -H 127.0.0.1"
   },
   "dependencies": {
-    "@submitator/badges": "file:../.pack/submitator-badges.tgz",
+    "@submitgenie/badges": "file:../.pack/submitgenie-badges.tgz",
     "next": "16.4.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

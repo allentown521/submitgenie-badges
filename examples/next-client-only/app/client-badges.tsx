@@ -5,8 +5,8 @@
 // (with ?ref=<project id>), which is why the self-check looks for
 // data-sbm-ref instead of ref=.
 import { useEffect, useState } from "react";
-import type { Wall } from "@submitator/badges";
-import { BadgeWall } from "@submitator/badges/react";
+import type { Wall } from "@submitgenie/badges";
+import { BadgeWall } from "@submitgenie/badges/react";
 
 export function ClientBadges({ wall }: { wall: Wall | null }) {
   const [shown, setShown] = useState<Wall | null>(null);

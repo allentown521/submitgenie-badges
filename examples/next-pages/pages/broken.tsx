@@ -1,6 +1,6 @@
 // A project whose wall has a bad signature: wall is null, the page still works.
-import { fetchWall, type Wall } from "@submitator/badges";
-import { BadgeWall } from "@submitator/badges/react";
+import { fetchWall, type Wall } from "@submitgenie/badges";
+import { BadgeWall } from "@submitgenie/badges/react";
 
 export async function getStaticProps() {
   const wall = await fetchWall({

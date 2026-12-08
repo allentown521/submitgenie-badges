@@ -6,7 +6,7 @@ the way directories and our badge checks read it.
 
 | App                     | What it shows                                                                    |
 | ----------------------- | -------------------------------------------------------------------------------- |
-| `next-app`              | Next.js App Router: `SubmitatorBadges` in a Server Component (ISR, 15 s)         |
+| `next-app`              | Next.js App Router: `SubmitGenieBadges` in a Server Component (ISR, 15 s)         |
 | `next-cache-components` | Next.js 16 `cacheComponents`: the wall in `"use cache"`, and inside `<Suspense>` |
 | `next-pages`            | Next.js Pages Router: `fetchWall` in `getStaticProps`, `BadgeWall` in the page   |
 | `nuxt`                  | Nuxt: a server route plus `useFetch`                                             |
@@ -33,7 +33,7 @@ node examples/run-example.mjs next-app
 ```
 
 It packs the repo (`npm pack`, which builds it), copies the tarball to
-`examples/.pack/submitator-badges.tgz` (every app depends on that file), starts
+`examples/.pack/submitgenie-badges.tgz` (every app depends on that file), starts
 the mock wall server on 127.0.0.1:4010, installs, builds and starts the app on
 127.0.0.1:4100, then checks:
 

@@ -54,5 +54,5 @@ export const BadgeWall: DefineSetupFnComponent<BadgeWallProps> = defineComponent
         return null;
       }
     },
-  { name: "SubmitatorBadgeWall", inheritAttrs: false, props: ["wall", "layout", "nonce"] },
+  { name: "SubmitGenieBadgeWall", inheritAttrs: false, props: ["wall", "layout", "nonce"] },
 );

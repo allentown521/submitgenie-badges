@@ -1,6 +1,6 @@
-# @submitator/badges
+# @submitgenie/badges
 
-Your Submitator badges, fetched by your server and written into the HTML it sends: the HTML
+Your SubmitGenie badges, fetched by your server and written into the HTML it sends: the HTML
 directories read when they check that their badge is on your site. One component for Next.js,
 Nuxt, SvelteKit and Astro, or one function for any other Node.js server.
 
@@ -8,8 +8,8 @@ Put the badges on your homepage, usually in its footer: that is the page directo
 
 ## How it works
 
-- Your server asks `api.submitator.com` for your project's badge wall: the badges you installed in
-  Submitator (ours, the directories', your own) as data, never as HTML.
+- Your server asks `api.submitgenie.com` for your project's badge wall: the badges you installed in
+  SubmitGenie (ours, the directories', your own) as data, never as HTML.
 - The wall is signed. The package checks its Ed25519 signature against two public keys pinned in
   its code, then checks every badge against the [wall contract](CONTRACT.md): known tags,
   attributes, URLs and styles only. A badge that fails is left out, the others show.
@@ -27,28 +27,28 @@ Put the badges on your homepage, usually in its footer: that is the page directo
 ## Install
 
 ```sh
-npm i @submitator/badges
+npm i @submitgenie/badges
 ```
 
 `YOUR_PROJECT_ID` below is your project's public ID, a UUID. The Configure Badges page of the
-Submitator app shows these snippets with it filled in.
+SubmitGenie app shows these snippets with it filled in.
 
 ## Next.js (App Router)
 
 ```tsx
 // app/page.tsx: your homepage, a Server Component (no "use client")
-import { SubmitatorBadges } from "@submitator/badges/react";
+import { SubmitGenieBadges } from "@submitgenie/badges/react";
 
 export default function Home() {
   return (
     <footer>
-      <SubmitatorBadges project="YOUR_PROJECT_ID" />
+      <SubmitGenieBadges project="YOUR_PROJECT_ID" />
     </footer>
   );
 }
 ```
 
-`SubmitatorBadges` is an async Server Component. Next.js gives a page that shows it a lifetime of
+`SubmitGenieBadges` is an async Server Component. Next.js gives a page that shows it a lifetime of
 60 seconds at most (the `revalidate` option), also when the wall came from the package's memory.
 
 ## Next.js 16 with cacheComponents
@@ -56,25 +56,25 @@ export default function Home() {
 ```tsx
 // app/badges.tsx: render <Badges /> in your homepage footer
 import { cacheLife } from "next/cache";
-import { SubmitatorBadges } from "@submitator/badges/react";
+import { SubmitGenieBadges } from "@submitgenie/badges/react";
 
 export async function Badges() {
   "use cache";
   cacheLife("minutes");
-  return <SubmitatorBadges project="YOUR_PROJECT_ID" />;
+  return <SubmitGenieBadges project="YOUR_PROJECT_ID" />;
 }
 ```
 
 `minutes` keeps the wall in the prerendered page and refreshes it in the background every minute.
-The other way is `<Suspense fallback={null}>` around `<SubmitatorBadges />`: the wall then renders
+The other way is `<Suspense fallback={null}>` around `<SubmitGenieBadges />`: the wall then renders
 on every request and streams into the HTML.
 
 ## Next.js (Pages Router)
 
 ```tsx
 // pages/index.tsx
-import { fetchWall, type Wall } from "@submitator/badges";
-import { BadgeWall } from "@submitator/badges/react";
+import { fetchWall, type Wall } from "@submitgenie/badges";
+import { BadgeWall } from "@submitgenie/badges/react";
 
 export async function getStaticProps() {
   return { props: { wall: await fetchWall({ project: "YOUR_PROJECT_ID" }) }, revalidate: 60 };
@@ -92,8 +92,8 @@ export default function Home({ wall }: { wall: Wall | null }) {
 ## Nuxt
 
 ```ts
-// server/api/submitator-badges.get.ts
-import { fetchWall } from "@submitator/badges";
+// server/api/submitgenie-badges.get.ts
+import { fetchWall } from "@submitgenie/badges";
 
 export default defineEventHandler(async () => ({
   wall: await fetchWall({ project: "YOUR_PROJECT_ID", framework: "nuxt" }),
@@ -101,11 +101,11 @@ export default defineEventHandler(async () => ({
 ```
 
 ```vue
-<!-- components/SubmitatorBadges.vue: render it in your homepage footer -->
+<!-- components/SubmitGenieBadges.vue: render it in your homepage footer -->
 <script setup lang="ts">
-import { BadgeWall } from "@submitator/badges/vue";
+import { BadgeWall } from "@submitgenie/badges/vue";
 
-const { data } = await useFetch("/api/submitator-badges");
+const { data } = await useFetch("/api/submitgenie-badges");
 </script>
 
 <template>
@@ -121,7 +121,7 @@ does not fetch them again.
 
 ```ts
 // src/routes/+layout.server.ts (merge into your load if you have one)
-import { fetchWall } from "@submitator/badges";
+import { fetchWall } from "@submitgenie/badges";
 
 export async function load() {
   return { wall: await fetchWall({ project: "YOUR_PROJECT_ID", framework: "sveltekit" }) };
@@ -131,7 +131,7 @@ export async function load() {
 ```svelte
 <!-- src/routes/+layout.svelte -->
 <script lang="ts">
-  import { BadgeWall } from "@submitator/badges/svelte";
+  import { BadgeWall } from "@submitgenie/badges/svelte";
 
   let { data, children } = $props();
 </script>
@@ -150,11 +150,11 @@ export async function load() {
 ```astro
 ---
 // src/components/Footer.astro
-import { SubmitatorBadges } from "@submitator/badges/astro";
+import { SubmitGenieBadges } from "@submitgenie/badges/astro";
 ---
 
 <footer>
-  <SubmitatorBadges project="YOUR_PROJECT_ID" />
+  <SubmitGenieBadges project="YOUR_PROJECT_ID" />
 </footer>
 ```
 
@@ -165,7 +165,7 @@ server island (`server:defer`): it loads by script, and directories never see it
 ## Any other Node server
 
 ```js
-import { fetchWall, wallToHtml } from "@submitator/badges";
+import { fetchWall, wallToHtml } from "@submitgenie/badges";
 
 const wall = await fetchWall({ project: "YOUR_PROJECT_ID" });
 const badgesHtml = wallToHtml(wall); // "" when there is no wall; every value is escaped
@@ -181,7 +181,7 @@ Add `layout="row"` to the component (or pass `{ layout: "row" }` to `wallToHtml`
 ## Local backend (development only)
 
 ```tsx
-<SubmitatorBadges
+<SubmitGenieBadges
   project="YOUR_PROJECT_ID"
   apiUrl="http://localhost:3001"
   publicKeys={{ "test-rfc8032-1": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo" }}
@@ -207,23 +207,23 @@ browser.
 
 | Option                                                          | On                              | Default                      | What it does                                                                                                             |
 | --------------------------------------------------------------- | ------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `project`                                                       | `fetchWall`, `SubmitatorBadges` | required                     | Your project's public ID (a UUID).                                                                                       |
-| `apiUrl`                                                        | `fetchWall`, `SubmitatorBadges` | `https://api.submitator.com` | Where walls come from: `https://`, or `http://` on `localhost`, `127.0.0.1` or `[::1]`.                                  |
-| `revalidate`                                                    | `fetchWall`, `SubmitatorBadges` | `60`                         | Seconds between background refreshes of the wall in memory, 15 to 60.                                                    |
-| `timeout`                                                       | `fetchWall`, `SubmitatorBadges` | `2000`                       | Milliseconds a render waits for a wall, only while none is in memory, 100 to 10000.                                      |
-| `framework`                                                     | `fetchWall`, `SubmitatorBadges` | the adapter or the runtime   | Your framework's name in the request: `next`, `nuxt`, `sveltekit`, `astro`, `react`, `vue`, `svelte`, `node`, and so on. |
-| `publicKeys`                                                    | `fetchWall`, `SubmitatorBadges` | the pinned production keys   | `{ keyId: publicKey }` of a local or test backend. Refused for `api.submitator.com`.                                     |
-| `log`                                                           | `fetchWall`, `SubmitatorBadges` | `console.warn`               | Where warnings go, one per problem until it clears. `false` silences them.                                               |
+| `project`                                                       | `fetchWall`, `SubmitGenieBadges` | required                     | Your project's public ID (a UUID).                                                                                       |
+| `apiUrl`                                                        | `fetchWall`, `SubmitGenieBadges` | `https://api.submitgenie.com` | Where walls come from: `https://`, or `http://` on `localhost`, `127.0.0.1` or `[::1]`.                                  |
+| `revalidate`                                                    | `fetchWall`, `SubmitGenieBadges` | `60`                         | Seconds between background refreshes of the wall in memory, 15 to 60.                                                    |
+| `timeout`                                                       | `fetchWall`, `SubmitGenieBadges` | `2000`                       | Milliseconds a render waits for a wall, only while none is in memory, 100 to 10000.                                      |
+| `framework`                                                     | `fetchWall`, `SubmitGenieBadges` | the adapter or the runtime   | Your framework's name in the request: `next`, `nuxt`, `sveltekit`, `astro`, `react`, `vue`, `svelte`, `node`, and so on. |
+| `publicKeys`                                                    | `fetchWall`, `SubmitGenieBadges` | the pinned production keys   | `{ keyId: publicKey }` of a local or test backend. Refused for `api.submitgenie.com`.                                     |
+| `log`                                                           | `fetchWall`, `SubmitGenieBadges` | `console.warn`               | Where warnings go, one per problem until it clears. `false` silences them.                                               |
 | `wall`                                                          | `BadgeWall`, `wallToHtml`       | required                     | The wall from `fetchWall`. `null` or `undefined` renders nothing.                                                        |
 | `layout`                                                        | every renderer                  | `"marquee"`                  | `marquee` scrolls (from 3 badges up; fewer stand still), `row` stands still and wraps.                                   |
 | `className` (React, `wallToHtml`), `class` (Vue, Svelte, Astro) | every renderer                  | none                         | Extra classes on the wall's root element.                                                                                |
 | `nonce`                                                         | every renderer                  | none                         | A CSP nonce for the wall's `<style>` element.                                                                            |
 
-Entry points: `@submitator/badges` (`fetchWall`, `wallToHtml`, `parseWall`, `verifyEnvelope`,
+Entry points: `@submitgenie/badges` (`fetchWall`, `wallToHtml`, `parseWall`, `verifyEnvelope`,
 `layoutWall`, `styleText`, `CSS`, `DEFAULTS`, `LIMITS`, `PUBLIC_KEYS`, `VERSION`, `WALL_VERSION`,
-`DEFAULT_API_URL` and the types), `@submitator/badges/react` (`SubmitatorBadges`, `BadgeWall`),
-`@submitator/badges/vue` (`BadgeWall`), `@submitator/badges/svelte` (`BadgeWall`, Svelte 5
-source) and `@submitator/badges/astro` (`SubmitatorBadges`, `BadgeWall`, Astro source). Named
+`DEFAULT_API_URL` and the types), `@submitgenie/badges/react` (`SubmitGenieBadges`, `BadgeWall`),
+`@submitgenie/badges/vue` (`BadgeWall`), `@submitgenie/badges/svelte` (`BadgeWall`, Svelte 5
+source) and `@submitgenie/badges/astro` (`SubmitGenieBadges`, `BadgeWall`, Astro source). Named
 exports only.
 
 ## Freshness and caches
@@ -264,9 +264,9 @@ exports only.
 
 ## What the package sends
 
-- One request, from your server: `GET https://api.submitator.com/badge/<project id>/wall/v1` with
+- One request, from your server: `GET https://api.submitgenie.com/badge/<project id>/wall/v1` with
   `Accept: application/json` and
-  `User-Agent: submitator-badges/<version> (<framework>[; dev]; +https://submitator.com/badge-package)`.
+  `User-Agent: submitgenie-badges/<version> (<framework>[; dev]; +https://submitgenie.com/badge-package)`.
 - So it tells us your project ID, the package version and your framework's name. `dev` marks a
   development server, which we never count as an install.
 - No cookies, no body, no query string. The package sets no other header (your runtime adds its
@@ -310,18 +310,18 @@ The render tests also cover React 18.3 and 19, Vue 3.4 and 3.5 and Svelte 5. The
   quotes or none. The badges are fine; set the minifier to keep double quotes, and the check
   counts them again.
 - **Next.js with `cacheComponents` stops the build** with "Next.js encountered uncached or runtime
-  data during prerendering" (`blocking-prerender-dynamic`). Put `SubmitatorBadges` inside a
+  data during prerendering" (`blocking-prerender-dynamic`). Put `SubmitGenieBadges` inside a
   `"use cache"` component, as in the snippet, or inside `<Suspense>`.
 - **The badges never change** on a prerendered or static page: see Static builds above.
 - **Astro fails with `Unknown file extension ".astro"`** when the page renders. Astro compiles
   the components of the packages listed in your app's own `package.json`: add
-  `@submitator/badges` to its `dependencies` (`npm i` does that), also in a monorepo.
+  `@submitgenie/badges` to its `dependencies` (`npm i` does that), also in a monorepo.
 - **The log says the wall is signed with a key this package does not know.** Update
-  `@submitator/badges`: we rotated a key. With a local backend, pass its `publicKeys`.
+  `@submitgenie/badges`: we rotated a key. With a local backend, pass its `publicKeys`.
 - **The log says this runtime cannot check Ed25519 signatures.** Render the badges in Node.js 20.9
   or later, Bun, Deno or Cloudflare Workers.
 
-Every log line starts with `[@submitator/badges]`. `log: false` silences them.
+Every log line starts with `[@submitgenie/badges]`. `log: false` silences them.
 
 ## Security and keys
 
@@ -335,7 +335,7 @@ Every log line starts with `[@submitator/badges]`. `log: false` silences them.
   wall's root carries `contain: paint` in its own `style` attribute, so no badge can draw outside
   the strip, even where a CSP blocks the wall's `<style>` element.
 - [SECURITY.md](SECURITY.md) lists the keys and how to report a vulnerability:
-  vlad@submitator.com.
+  product@submitgenie.com.
 
 ## Versioning
 
@@ -358,8 +358,8 @@ node examples/run-example.mjs next-app
 ```
 
 `examples/` holds real apps for every framework, built and checked in CI against a mock wall
-server; [examples/README.md](https://github.com/submitator/badges/blob/main/examples/README.md) says what each one checks.
-[RELEASING.md](https://github.com/submitator/badges/blob/main/RELEASING.md) is the release runbook.
+server; [examples/README.md](https://github.com/submitgenie/badges/blob/main/examples/README.md) says what each one checks.
+[RELEASING.md](https://github.com/submitgenie/badges/blob/main/RELEASING.md) is the release runbook.
 
 ## License
 
@@ -367,4 +367,4 @@ MIT, Copyright (c) 2026 Adeptus Innovatio SL. See [LICENSE](LICENSE).
 
 ## Contact
 
-vlad@submitator.com
+product@submitgenie.com

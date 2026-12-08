@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeWall } from "@submitator/badges/vue";
+import { BadgeWall } from "@submitgenie/badges/vue";
 
 const { data } = await useFetch("/api/broken-badges");
 </script>

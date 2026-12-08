@@ -71,7 +71,7 @@ export type Framework =
 export interface FetchWallOptions {
   /** Your project's public id (a UUID). Required. */
   project: string;
-  /** Where walls come from. Default `https://api.submitator.com`. */
+  /** Where walls come from. Default `https://api.submitgenie.com`. */
   apiUrl?: string | undefined;
   /** Seconds between background refreshes, 15 to 60. Default 60. */
   revalidate?: number | undefined;

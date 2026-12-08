@@ -46,7 +46,7 @@ describe("README", () => {
   });
 
   test("names the contact address and the license holder", () => {
-    expect(readme).toContain("vlad@submitator.com");
+    expect(readme).toContain("product@submitgenie.com");
     expect(readme).toContain("Copyright (c) 2026 Adeptus Innovatio SL");
     expect(read("LICENSE")).toContain("Copyright (c) 2026 Adeptus Innovatio SL");
   });

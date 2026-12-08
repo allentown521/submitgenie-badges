@@ -2,7 +2,7 @@
 // A wall whose directory link has & and quotes in its href and title. Astro 4
 // and 5 write such a URL unescaped when it is a plain string; the package's
 // Node.astro must keep both attributes whole.
-import { SubmitatorBadges } from "@submitator/badges/astro";
+import { SubmitGenieBadges } from "@submitgenie/badges/astro";
 ---
 
 <html lang="en">
@@ -15,7 +15,7 @@ import { SubmitatorBadges } from "@submitator/badges/astro";
       <h1>Hostile link</h1>
     </main>
     <footer>
-      <SubmitatorBadges
+      <SubmitGenieBadges
         project="00000000-0000-4000-8000-000000000007"
         apiUrl="http://127.0.0.1:4010"
         publicKeys={{ "test-rfc8032-1": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo" }}

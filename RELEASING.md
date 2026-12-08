@@ -1,4 +1,4 @@
-# Releasing @submitator/badges
+# Releasing @submitgenie/badges
 
 The owner's runbook. Nothing reaches npm users without you: every version is first staged
 (`npm stage publish`), and it goes live only when you approve it on npmjs.com with 2FA.
@@ -7,9 +7,9 @@ The owner's runbook. Nothing reaches npm users without you: every version is fir
 
 Done on 2026-10-31:
 
-- npm: the user `submitator` (its scope is `@submitator`, as for `submitator-mcp`), with 2FA for
+- npm: the user `submitgenie` (its scope is `@submitgenie`, as for `submitgenie-mcp`), with 2FA for
   sign-in and writes. There is no npm organization.
-- GitHub: the repo `submitator/badges`, public, with the environment `npm` (deployment tags
+- GitHub: the repo `submitgenie/badges`, public, with the environment `npm` (deployment tags
   `v*`).
 - The production keys (section 1): the primary's seed and id in Koyeb, the backup's seed in your
   password manager, both public keys pinned in `src/keys.ts`, `SECURITY.md` and the backend.
@@ -47,7 +47,7 @@ the public key.
 
 ## 2. First release: 1.0.0 from your laptop
 
-The repo is private, so this one goes out like `submitator-mcp`, from your machine, and has no
+The repo is private, so this one goes out like `submitgenie-mcp`, from your machine, and has no
 provenance. While it stays private, the README's links to repo files open GitHub from the npm
 page and show visitors a 404; they work once the repo is public. CONTRACT.md and SECURITY.md
 also ship in the package, so the npm page's Code tab and `node_modules` have them.
@@ -68,15 +68,15 @@ also ship in the package, so the npm page's Code tab and `node_modules` have the
    which stops it while `src/keys.ts` pins a placeholder or the test key (`check-keys.mjs`), or
    while the version is one our server cannot read (`check-version.mjs`, CONTRACT.md section 9:
    at most 4 digits a part, and a prerelease like `rc.1`, never `rc-1`). Then it builds the
-   package and prints `+ @submitator/badges@1.0.0 (staged with id <stage-id>)`. Because the
+   package and prints `+ @submitgenie/badges@1.0.0 (staged with id <stage-id>)`. Because the
    package is new, npm also publishes a placeholder version `0.0.0-stage`, which is public; 1.0.0
    is not, yet.
 5. Approve: npmjs.com, the package, the **Staged Packages** tab, **Approve**, then your 2FA code.
-   Or in the terminal: `npm stage list @submitator/badges`, then
+   Or in the terminal: `npm stage list @submitgenie/badges`, then
    `npm stage approve <stage-id>`. To look first: `npm stage view <stage-id>` and
    `npm stage download <stage-id>`. To drop it: `npm stage reject <stage-id>`.
-6. Check: `npm view @submitator/badges version dist-tags` shows 1.0.0 as `latest`.
-7. `npm deprecate @submitator/badges@0.0.0-stage "Placeholder. Use 1.0.0 or later."`
+6. Check: `npm view @submitgenie/badges version dist-tags` shows 1.0.0 as `latest`.
+7. `npm deprecate @submitgenie/badges@0.0.0-stage "Placeholder. Use 1.0.0 or later."`
 8. npmjs.com, the package, Settings, Publishing access: **Require two-factor authentication and
    disallow tokens**.
 9. Push: `git push origin main && git push origin v1.0.0`. The release workflow sees that 1.0.0
@@ -91,11 +91,11 @@ exists, so a placeholder version goes first.
 
    ```json
    {
-     "name": "@submitator/badges",
+     "name": "@submitgenie/badges",
      "version": "0.0.0",
      "description": "Reserved for the first release.",
      "license": "MIT",
-     "repository": { "type": "git", "url": "git+https://github.com/submitator/badges.git" }
+     "repository": { "type": "git", "url": "git+https://github.com/submitgenie/badges.git" }
    }
    ```
 
@@ -105,8 +105,8 @@ exists, so a placeholder version goes first.
 3. Within 2 days: the CHANGELOG, `npm version 1.0.0`, and
    `git push origin main && git push origin v1.0.0` (section 4, steps 1 to 3).
 4. Approve the staged 1.0.0 (Staged Packages, Approve, 2FA, or `npm stage approve <stage-id>`).
-   Check `npm view @submitator/badges version dist-tags` and the Provenance badge.
-5. `npm deprecate @submitator/badges@0.0.0 "Placeholder. Use 1.0.0 or later."`
+   Check `npm view @submitgenie/badges version dist-tags` and the Provenance badge.
+5. `npm deprecate @submitgenie/badges@0.0.0 "Placeholder. Use 1.0.0 or later."`
 6. Settings, Publishing access: **Require two-factor authentication and disallow tokens**.
 
 ## 3. Trusted publishing, once the repo is public
@@ -115,7 +115,7 @@ From then on releases go out through `.github/workflows/release.yml`, with prove
 no npm token anywhere: npm trusts that workflow through OIDC, and only to stage.
 
 1. npmjs.com, the package, Settings, **Trusted publishing**, GitHub Actions:
-   - organization or user: `submitator`
+   - organization or user: `submitgenie`
    - repository: `badges`
    - workflow filename: `release.yml`
    - environment name: `npm`
@@ -124,7 +124,7 @@ no npm token anywhere: npm trusts that workflow through OIDC, and only to stage.
    Or in the terminal (npm 11.15.0 or later, 2FA):
 
    ```sh
-   npm trust github @submitator/badges --repo submitator/badges --file release.yml --env npm --allow-stage-publish
+   npm trust github @submitgenie/badges --repo submitgenie/badges --file release.yml --env npm --allow-stage-publish
    ```
 
 2. Do step 1 right before a release, and push its tag within 2 days: npm drops a trusted
@@ -147,10 +147,10 @@ no npm token anywhere: npm trusts that workflow through OIDC, and only to stage.
    test, runs `npm stage publish` on that tarball and opens a draft GitHub release with those
    notes.
 5. Approve on npmjs.com (Staged Packages, Approve, 2FA) or with `npm stage approve <stage-id>`.
-6. Check `npm view @submitator/badges version dist-tags` and the Provenance badge, then publish
+6. Check `npm view @submitgenie/badges version dist-tags` and the Provenance badge, then publish
    the draft GitHub release.
 
-A bad release is never unpublished: `npm deprecate @submitator/badges@X.Y.Z "<why>, use X.Y.Z+1"`
+A bad release is never unpublished: `npm deprecate @submitgenie/badges@X.Y.Z "<why>, use X.Y.Z+1"`
 and release a fix. Do not rerun a release job after it staged a version: reject the extra stage
 if one appears.
 
@@ -173,7 +173,7 @@ if one appears.
    it, so customers need nothing.
 2. Generate a new backup, pin it, remove the leaked key from `src/keys.ts` and the backend's
    published keys, and release a minor.
-3. `npm deprecate "@submitator/badges@<versions that pin the leaked key>" "Signing key rotated: update to X.Y.Z or later."`
+3. `npm deprecate "@submitgenie/badges@<versions that pin the leaked key>" "Signing key rotated: update to X.Y.Z or later."`
 4. Publish a GitHub security advisory.
 
 **The backup leaked:** generate a new backup, pin it in place of the old one, release a minor.

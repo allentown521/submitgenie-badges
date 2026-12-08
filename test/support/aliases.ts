@@ -26,7 +26,7 @@ export const distToSource = {
 export function noSveltePrebundle(): Plugin {
   const config = () => ({ optimizeDeps: { exclude: ["svelte"] } });
   return {
-    name: "submitator:no-svelte-prebundle",
+    name: "submitgenie:no-svelte-prebundle",
     enforce: "pre",
     config: { order: "pre", handler: config },
     configEnvironment: { order: "pre", handler: config },

@@ -3,8 +3,8 @@
 Status: frozen on 2026-10-31. Any change to the shape below ships as `/wall/v2` with `"v": 2`,
 served next to v1 for at least 12 months. Nothing is ever added to v1 in place.
 
-This file is the single source of truth for the server (submitator-backend) and the package
-(`@submitator/badges`). Both test suites run the shared fixtures in `test/fixtures/contract-v1/`
+This file is the single source of truth for the server (submitgenie-backend) and the package
+(`@submitgenie/badges`). Both test suites run the shared fixtures in `test/fixtures/contract-v1/`
 of the package repo. Invariant: every badge the server emits passes the package's badge checks.
 The server leaves out, and reports, anything that would fail them.
 
@@ -12,11 +12,11 @@ The server leaves out, and reports, anything that would fail them.
 
 `GET {apiUrl}/badge/{project}/wall/v1`
 
-- `apiUrl` defaults to `https://api.submitator.com`. Trailing slashes are stripped. It must be
+- `apiUrl` defaults to `https://api.submitgenie.com`. Trailing slashes are stripped. It must be
   `https:`, or `http:` only for `localhost`, `127.0.0.1` or `[::1]`. No credentials, query or hash.
 - `project` is the project's public id: a UUID, sent lowercase.
 - Headers the package sends: `Accept: application/json` and
-  `User-Agent: submitator-badges/<version> (<framework>[; dev]; +https://submitator.com/badge-package)`.
+  `User-Agent: submitgenie-badges/<version> (<framework>[; dev]; +https://submitgenie.com/badge-package)`.
   - `<version>` is the package's semver.
   - `<framework>` matches `^[a-z][a-z0-9-]{0,31}$`: one of `next`, `react`, `nuxt`, `vue`, `sveltekit`,
     `svelte`, `astro`, `node`, `bun`, `deno`, `workerd`, `edge`, `other`. It comes from the
@@ -162,7 +162,7 @@ token, and the request has no `Origin` header. It never writes `badge_feed_fetch
 treats package installs like any server-rendered install.
 
 Server User-Agent pattern:
-`\Asubmitator-badges/(?<version>\d{1,4}\.\d{1,4}\.\d{1,4}(?:-[0-9A-Za-z.]{1,20})?)(?: \((?<comment>[^()]{0,200})\))?\z`.
+`\Asubmitgenie-badges/(?<version>\d{1,4}\.\d{1,4}\.\d{1,4}(?:-[0-9A-Za-z.]{1,20})?)(?: \((?<comment>[^()]{0,200})\))?\z`.
 The comment splits on `;`, each token stripped. The first token is the framework when it matches
 `\A[a-z][a-z0-9-]{0,31}\z` and is not `dev`, else `unknown`. Any `dev` token means a development client.
 

@@ -1,21 +1,21 @@
 {
-  "name": "@submitator/badges",
+  "name": "@submitgenie/badges",
   "version": "1.0.0",
-  "description": "Submitator directory badges, fetched and checked on your server and written into the HTML it sends. React, Vue, Svelte, Astro.",
+  "description": "SubmitGenie directory badges, fetched and checked on your server and written into the HTML it sends. React, Vue, Svelte, Astro.",
   "license": "MIT",
-  "author": "Submitator <vlad@submitator.com>",
-  "homepage": "https://submitator.com/badge-package",
+  "author": "SubmitGenie <product@submitgenie.com>",
+  "homepage": "https://submitgenie.com/badge-package",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/submitator/badges.git"
+    "url": "git+https://github.com/submitgenie/badges.git"
   },
   "bugs": {
-    "url": "https://github.com/submitator/badges/issues"
+    "url": "https://github.com/submitgenie/badges/issues"
   },
   "keywords": [
     "badges",
     "directories",
-    "submitator",
+    "submitgenie",
     "react-server-components",
     "nextjs",
     "nuxt",

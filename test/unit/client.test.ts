@@ -26,7 +26,7 @@ const encoder = new TextEncoder();
 
 // The server's User-Agent pattern (CONTRACT.md section 9), in JavaScript.
 const SERVER_UA =
-  /^submitator-badges\/(?<version>\d{1,4}\.\d{1,4}\.\d{1,4}(?:-[0-9A-Za-z.]{1,20})?)(?: \((?<comment>[^()]{0,200})\))?$/;
+  /^submitgenie-badges\/(?<version>\d{1,4}\.\d{1,4}\.\d{1,4}(?:-[0-9A-Za-z.]{1,20})?)(?: \((?<comment>[^()]{0,200})\))?$/;
 
 const iso = (ms: number) => new Date(ms).toISOString().replace(".000Z", "Z");
 
@@ -268,9 +268,9 @@ describe("memory", () => {
     // Once per reason until a success: the 404 and the 302 are http again.
     const hint = "the last good badges stay up until they expire";
     expect(t.logs).toEqual([
-      `[@submitator/badges] the badge server answered 503: ${hint}`,
-      `[@submitator/badges] the answer is not JSON: ${hint}`,
-      `[@submitator/badges] the signature does not match the payload: ${hint}`,
+      `[@submitgenie/badges] the badge server answered 503: ${hint}`,
+      `[@submitgenie/badges] the answer is not JSON: ${hint}`,
+      `[@submitgenie/badges] the signature does not match the payload: ${hint}`,
     ]);
   });
 
@@ -466,7 +466,7 @@ describe("failures", () => {
     expect(big.stats.readerTaken).toBe(false);
     expect(big.stats.cancelled).toBe(true);
     expect(t.logs).toEqual([
-      "[@submitator/badges] the answer is over 1 MiB: no badges are shown until a refresh works",
+      "[@submitgenie/badges] the answer is over 1 MiB: no badges are shown until a refresh works",
     ]);
   });
 
@@ -507,7 +507,7 @@ describe("failures", () => {
     await t.call();
     expect(t.wallRequests()).toHaveLength(2);
     expect(t.logs).toEqual([
-      `[@submitator/badges] ${message}: no badges are shown until a refresh works`,
+      `[@submitgenie/badges] ${message}: no badges are shown until a refresh works`,
     ]);
   });
 
@@ -515,7 +515,7 @@ describe("failures", () => {
     const t = setup();
     await t.call({ publicKeys: { "local-1": KEYS["test-rfc8032-1"]! } });
     expect(t.logs).toEqual([
-      "[@submitator/badges] the wall is signed with a key this package does not know (test-rfc8032-1): update @submitator/badges, or check apiUrl and publicKeys",
+      "[@submitgenie/badges] the wall is signed with a key this package does not know (test-rfc8032-1): update @submitgenie/badges, or check apiUrl and publicKeys",
     ]);
   });
 
@@ -540,7 +540,7 @@ describe("failures", () => {
     await t.call();
     await t.settle();
     expect(t.logs).toEqual([
-      "[@submitator/badges] 2 badges were left out because they failed the checks (tag, kind): the others are shown",
+      "[@submitgenie/badges] 2 badges were left out because they failed the checks (tag, kind): the others are shown",
     ]);
   });
 
@@ -549,7 +549,7 @@ describe("failures", () => {
     t.replyWith(() => ok(envelopeFor({ badges: [selfLink(), { kind: "spam", tree: [] }] })));
     expect((await t.call())?.skipped).toBe(1);
     expect(t.logs).toEqual([
-      "[@submitator/badges] 1 badge was left out because it failed the checks (kind): the others are shown",
+      "[@submitgenie/badges] 1 badge was left out because it failed the checks (kind): the others are shown",
     ]);
   });
 });
@@ -565,7 +565,7 @@ describe("options", () => {
     expect(await t.call(options)).toBeNull();
     expect(t.requests).toHaveLength(0);
     expect(t.logs).toEqual([
-      "[@submitator/badges] project must be your project's public id, a UUID: no badges are shown",
+      "[@submitgenie/badges] project must be your project's public id, a UUID: no badges are shown",
     ]);
   });
 
@@ -586,8 +586,8 @@ describe("options", () => {
   });
 
   test.each([
-    ["https://api.submitator.com", "https://api.submitator.com"],
-    ["https://API.Submitator.com///", "https://api.submitator.com"],
+    ["https://api.submitgenie.com", "https://api.submitgenie.com"],
+    ["https://API.SubmitGenie.com///", "https://api.submitgenie.com"],
     ["http://localhost:3001/", "http://localhost:3001"],
     ["http://127.0.0.1:3001", "http://127.0.0.1:3001"],
     ["http://[::1]:3001", "http://[::1]:3001"],
@@ -604,17 +604,17 @@ describe("options", () => {
 
   test.each([
     ["no apiUrl", {}],
-    ["the default apiUrl spelled with a slash", { apiUrl: "https://api.submitator.com/" }],
-    ["the default host with a trailing dot", { apiUrl: "https://api.submitator.com." }],
-    ["the default host in capitals", { apiUrl: "https://API.Submitator.com" }],
-    ["the default host with a path", { apiUrl: "https://api.submitator.com/v1" }],
-    ["the default host on another port", { apiUrl: "https://api.submitator.com:8443" }],
+    ["the default apiUrl spelled with a slash", { apiUrl: "https://api.submitgenie.com/" }],
+    ["the default host with a trailing dot", { apiUrl: "https://api.submitgenie.com." }],
+    ["the default host in capitals", { apiUrl: "https://API.SubmitGenie.com" }],
+    ["the default host with a path", { apiUrl: "https://api.submitgenie.com/v1" }],
+    ["the default host on another port", { apiUrl: "https://api.submitgenie.com:8443" }],
   ])("refuses publicKeys with %s", async (_label, options) => {
     const t = setup();
     expect(await t.client.fetchWall({ project: PROJECT, publicKeys: KEYS, ...options })).toBeNull();
     expect(t.requests).toHaveLength(0);
     expect(t.logs).toEqual([
-      "[@submitator/badges] publicKeys works only with a custom apiUrl (a local or test backend): no badges are shown",
+      "[@submitgenie/badges] publicKeys works only with a custom apiUrl (a local or test backend): no badges are shown",
     ]);
   });
 
@@ -644,7 +644,7 @@ describe("options", () => {
     vi.advanceTimersByTime(1);
     await t.call({ revalidate: 5 });
     expect(t.wallRequests()).toHaveLength(2);
-    expect(t.logs).toEqual(["[@submitator/badges] revalidate must be 15 to 60 seconds: using 15"]);
+    expect(t.logs).toEqual(["[@submitgenie/badges] revalidate must be 15 to 60 seconds: using 15"]);
   });
 
   test("clamps revalidate above 60 and refuses a non-number", async () => {
@@ -652,8 +652,8 @@ describe("options", () => {
     await t.call({ revalidate: 3600 });
     await t.call({ revalidate: "60" as unknown as number });
     expect(t.logs).toEqual([
-      "[@submitator/badges] revalidate must be 15 to 60 seconds: using 60",
-      "[@submitator/badges] revalidate must be a number of seconds: using 60",
+      "[@submitgenie/badges] revalidate must be 15 to 60 seconds: using 60",
+      "[@submitgenie/badges] revalidate must be a number of seconds: using 60",
     ]);
   });
 
@@ -706,7 +706,7 @@ describe("the request", () => {
       method: "GET",
       headers: {
         Accept: "application/json",
-        "User-Agent": `submitator-badges/${VERSION} (node; +https://submitator.com/badge-package)`,
+        "User-Agent": `submitgenie-badges/${VERSION} (node; +https://submitgenie.com/badge-package)`,
       },
       redirect: "manual",
       signal,
@@ -727,7 +727,7 @@ describe("the request", () => {
     const match = SERVER_UA.exec(ua);
     expect(match?.groups?.["version"]).toBe(VERSION);
     const tokens = (match?.groups?.["comment"] ?? "").split(";").map((token) => token.trim());
-    expect(tokens).toEqual([framework, "+https://submitator.com/badge-package"]);
+    expect(tokens).toEqual([framework, "+https://submitgenie.com/badge-package"]);
   });
 
   test("adds the dev token when NODE_ENV is development", async () => {
@@ -735,7 +735,7 @@ describe("the request", () => {
     await t.call({ framework: "sveltekit" });
     const ua = t.requests[0]?.init.headers?.["User-Agent"];
     expect(ua).toBe(
-      `submitator-badges/${VERSION} (sveltekit; dev; +https://submitator.com/badge-package)`,
+      `submitgenie-badges/${VERSION} (sveltekit; dev; +https://submitgenie.com/badge-package)`,
     );
     expect(SERVER_UA.test(ua ?? "")).toBe(true);
   });
@@ -755,7 +755,7 @@ describe("where it runs", () => {
     expect(await t.call()).toBeNull();
     expect(t.requests).toHaveLength(0);
     expect(t.logs).toEqual([
-      "[@submitator/badges] fetchWall runs on your server only, so it returned null in the browser: render the badges in a Server Component, a server route or a load function",
+      "[@submitgenie/badges] fetchWall runs on your server only, so it returned null in the browser: render the badges in a Server Component, a server route or a load function",
     ]);
   });
 
@@ -773,7 +773,7 @@ describe("where it runs", () => {
       fetch: async (url) => {
         order.push(url.startsWith("data:") ? "mark" : "wall");
         return url.startsWith("data:")
-          ? respond(200, [encoder.encode("submitator-wall")])
+          ? respond(200, [encoder.encode("submitgenie-wall")])
           : ok(envelopeFor());
       },
     });
@@ -786,9 +786,9 @@ describe("where it runs", () => {
     await t.call({ revalidate: 15 });
     await t.call({ revalidate: 15 });
     expect(t.requests.map((request) => [request.url, request.init.next])).toEqual([
-      ["data:text/plain,submitator-wall", { revalidate: 15 }],
+      ["data:text/plain,submitgenie-wall", { revalidate: 15 }],
       [`${API}/badge/${PROJECT}/wall/v1`, { revalidate: 15 }],
-      ["data:text/plain,submitator-wall", { revalidate: 15 }],
+      ["data:text/plain,submitgenie-wall", { revalidate: 15 }],
     ]);
   });
 
@@ -807,7 +807,7 @@ describe("where it runs", () => {
     expect(await t.call()).not.toBeNull();
     expect(await t.call()).not.toBeNull();
     expect(t.logs).toEqual([
-      "[@submitator/badges] could not give the Next.js page a lifetime: a page served from memory may stay as built until the next deploy",
+      "[@submitgenie/badges] could not give the Next.js page a lifetime: a page served from memory may stay as built until the next deploy",
     ]);
   });
 
@@ -844,7 +844,7 @@ describe("the package's own fetchWall", () => {
     expect(wall?.project).toBe(project);
     expect(fake).toHaveBeenCalledTimes(1);
     const store = (globalThis as unknown as Record<symbol, unknown>)[
-      Symbol.for("submitator.badges.slots.v1")
+      Symbol.for("submitgenie.badges.slots.v1")
     ];
     expect(store).toBeInstanceOf(Map);
     expect([...(store as Map<string, Slot>).keys()].some((key) => key.includes(project))).toBe(

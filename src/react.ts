@@ -1,7 +1,7 @@
 // React adapter. BadgeWall writes the view tree with createElement only: no
 // JSX, no hooks and no "use client", so the same component renders in Server
 // Components, in server rendering (React 18.3 and 19) and on the client
-// (Pages Router hydration). SubmitatorBadges is an async Server Component:
+// (Pages Router hydration). SubmitGenieBadges is an async Server Component:
 // it fetches the wall on the server and renders BadgeWall, or nothing.
 
 import { createElement } from "react";
@@ -17,8 +17,8 @@ export interface BadgeWallProps extends WallRenderOptions {
   wall: Wall | null | undefined;
 }
 
-/** Props of SubmitatorBadges: the options of fetchWall and of every renderer. */
-export interface SubmitatorBadgesProps extends FetchWallOptions, WallRenderOptions {}
+/** Props of SubmitGenieBadges: the options of fetchWall and of every renderer. */
+export interface SubmitGenieBadgesProps extends FetchWallOptions, WallRenderOptions {}
 
 /** Attribute names React spells differently. Every other name passes as it is. */
 const REACT_NAMES: ReadonlyMap<string, string> = new Map([
@@ -88,7 +88,7 @@ export function BadgeWall(props: BadgeWallProps): ReactElement | null {
  * Component (Next.js App Router). Renders nothing when there is no wall to
  * show, and never throws.
  */
-export async function SubmitatorBadges(props: SubmitatorBadgesProps): Promise<ReactElement | null> {
+export async function SubmitGenieBadges(props: SubmitGenieBadgesProps): Promise<ReactElement | null> {
   try {
     const { layout, className, nonce, ...options } = props;
     const wall = await fetchWall({

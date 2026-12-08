@@ -1,7 +1,7 @@
 // src/routes/+layout.server.ts (merge into your load if you have one)
 // The README snippet with the local backend options: the mock wall server and
 // its test key.
-import { fetchWall } from "@submitator/badges";
+import { fetchWall } from "@submitgenie/badges";
 
 export async function load() {
   return {

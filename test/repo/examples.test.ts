@@ -98,7 +98,7 @@ describe("mock wall server", () => {
       cookie: null,
     });
     expect(requests[0]?.["userAgent"]).toMatch(
-      /^submitator-badges\/\S+ \(node; \+https:\/\/submitator\.com\/badge-package\)$/,
+      /^submitgenie-badges\/\S+ \(node; \+https:\/\/submitgenie\.com\/badge-package\)$/,
     );
   });
 
@@ -127,7 +127,7 @@ describe("check-html", () => {
 
   test("the self-check ignores a wall that only travels in hydration data", () => {
     const data = JSON.stringify({
-      href: `https://submitator.com?ref=${PROJECTS.good}`,
+      href: `https://submitgenie.com?ref=${PROJECTS.good}`,
       "data-sbm-ref": PROJECTS.good,
     });
     const html = page(`<script>self.__next_f.push([1,${JSON.stringify(data)}])</script>`);

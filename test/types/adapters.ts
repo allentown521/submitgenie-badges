@@ -5,11 +5,11 @@
 import type {
   BadgeWall as AstroBadgeWall,
   BadgeWallProps as AstroProps,
-  SubmitatorBadges,
-  SubmitatorBadgesProps,
+  SubmitGenieBadges,
+  SubmitGenieBadgesProps,
 } from "../../astro/index.js";
-import type { BadgeWallProps as ReactProps } from "@submitator/badges/react";
-import type { BadgeWall as VueBadgeWall, BadgeWallProps as VueProps } from "@submitator/badges/vue";
+import type { BadgeWallProps as ReactProps } from "@submitgenie/badges/react";
+import type { BadgeWall as VueBadgeWall, BadgeWallProps as VueProps } from "@submitgenie/badges/vue";
 import type { FetchWallOptions, Layout, Wall } from "../../dist/index.js";
 import type {
   BadgeWall as SvelteBadgeWall,
@@ -30,9 +30,9 @@ export type Checks = [
   Expect<Equal<AstroProps["wall"], Wall | null | undefined>>,
   Expect<Equal<AstroProps["layout"], Layout | undefined>>,
   Expect<Equal<Parameters<typeof AstroBadgeWall>[0], AstroProps>>,
-  Expect<Equal<Parameters<typeof SubmitatorBadges>[0], SubmitatorBadgesProps>>,
-  Expect<Equal<SubmitatorBadgesProps["project"], FetchWallOptions["project"]>>,
-  Expect<SubmitatorBadgesProps extends FetchWallOptions ? true : false>,
+  Expect<Equal<Parameters<typeof SubmitGenieBadges>[0], SubmitGenieBadgesProps>>,
+  Expect<Equal<SubmitGenieBadgesProps["project"], FetchWallOptions["project"]>>,
+  Expect<SubmitGenieBadgesProps extends FetchWallOptions ? true : false>,
   Expect<Equal<VueProps["wall"], Wall | null | undefined>>,
   Expect<Equal<VueProps["layout"], Layout | undefined>>,
   Expect<typeof VueBadgeWall extends new (...args: never[]) => unknown ? true : false>,

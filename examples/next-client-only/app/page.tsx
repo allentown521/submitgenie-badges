@@ -1,6 +1,6 @@
 // The wall is fetched on the server, then handed to a client component that
 // renders it only after the page has loaded in the browser.
-import { fetchWall } from "@submitator/badges";
+import { fetchWall } from "@submitgenie/badges";
 import { ClientBadges } from "./client-badges";
 
 export default async function Home() {

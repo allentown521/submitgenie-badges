@@ -1,8 +1,8 @@
 // pages/index.tsx
 // The README snippet with the local backend options: the mock wall server and
 // its test key.
-import { fetchWall, type Wall } from "@submitator/badges";
-import { BadgeWall } from "@submitator/badges/react";
+import { fetchWall, type Wall } from "@submitgenie/badges";
+import { BadgeWall } from "@submitgenie/badges/react";
 
 export async function getStaticProps() {
   const wall = await fetchWall({

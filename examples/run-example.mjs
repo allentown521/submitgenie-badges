@@ -1,6 +1,6 @@
 // Builds and serves one example app against the mock wall server, then checks
 // what it serves with check-html.mjs. Every app depends on
-// file:../.pack/submitator-badges.tgz: the packed tarball of this repo, never
+// file:../.pack/submitgenie-badges.tgz: the packed tarball of this repo, never
 // the copy on npm. CI runs one app per job.
 //
 //   node examples/run-example.mjs <app> [--tarball <path>] [--save-page] [--latest]
@@ -26,11 +26,11 @@ const root = resolve(examples, "..");
 const pagesDir = resolve(root, "test/fixtures/contract-v1/pages");
 const packDir = resolve(examples, ".pack");
 /** The path every example's package.json points at. */
-const INSTALLED_TARBALL = resolve(packDir, "submitator-badges.tgz");
+const INSTALLED_TARBALL = resolve(packDir, "submitgenie-badges.tgz");
 const APP_PORT = 4100;
 const MOCK_PORT = 4010;
 const USER_AGENT =
-  /^submitator-badges\/(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?) \(([a-z][a-z0-9-]{0,31})((?:; [^;()]+)*); \+https:\/\/submitator\.com\/badge-package\)$/;
+  /^submitgenie-badges\/(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?) \(([a-z][a-z0-9-]{0,31})((?:; [^;()]+)*); \+https:\/\/submitgenie\.com\/badge-package\)$/;
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -254,7 +254,7 @@ try {
     mkdirSync(packDir, { recursive: true });
     if (tarball !== INSTALLED_TARBALL) copyFileSync(tarball, INSTALLED_TARBALL);
     // The version stays the same between builds of the repo: drop the old copy so npm unpacks the new one.
-    rmSync(resolve(appDir, "node_modules/@submitator/badges"), { recursive: true, force: true });
+    rmSync(resolve(appDir, "node_modules/@submitgenie/badges"), { recursive: true, force: true });
     const quiet = ["--no-package-lock", "--no-audit", "--no-fund"];
     await run("npm", ["install", ...quiet], { cwd: appDir });
     if (flag("latest") && config.latest.length > 0) {

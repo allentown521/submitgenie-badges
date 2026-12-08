@@ -5,9 +5,9 @@
   nothing, which is why the self-check looks for data-sbm-ref instead of ref=.
 -->
 <script setup lang="ts">
-import { BadgeWall } from "@submitator/badges/vue";
+import { BadgeWall } from "@submitgenie/badges/vue";
 
-const { data } = await useFetch("/api/submitator-badges");
+const { data } = await useFetch("/api/submitgenie-badges");
 </script>
 
 <template>
