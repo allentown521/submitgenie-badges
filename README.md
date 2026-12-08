@@ -361,6 +361,65 @@ node examples/run-example.mjs next-app
 server; [examples/README.md](https://github.com/submitgenie/badges/blob/main/examples/README.md) says what each one checks.
 [RELEASING.md](https://github.com/submitgenie/badges/blob/main/RELEASING.md) is the release runbook.
 
+## Build and publish from your machine
+
+`npm run build` checks that `src/version.ts` matches `package.json`, then compiles
+`tsconfig.build.json` into `dist/` (ESM and declarations). `svelte/` and `astro/` ship as source,
+without a build step.
+
+Before you start:
+
+- Node.js 20.9 or later, with dependencies installed by `npm ci`.
+- Run `npm whoami` first. The logged-in account must be able to publish to the scope in
+  `package.json`: for `@submitgenie/badges`, the `submitgenie` npm organization must exist and the
+  account must be a member with publish rights. A personal scope such as `@allentown521/badges`
+  needs no organization. `package.json` is currently named `@submitator/badges`; if you publish
+  under another scope, change `name` and the hardcoded references in the tests, scripts and
+  `.github/workflows/release.yml` as well.
+- No npm token in the repository: `npm login` on the machine that publishes.
+
+Build and verify:
+
+```sh
+npm ci
+npm run check:keys       # fails while placeholder or test keys are pinned
+npm run typecheck
+npm test
+npm run lint:package     # build + declarations + publint + attw
+npm pack
+npm run pack:check
+npm run test:smoke
+```
+
+`npm publish` runs `prepack`, which rebuilds `dist/` automatically.
+
+Version and publish:
+
+```sh
+npm version patch        # or minor / major; writes src/version.ts, commits and tags vX.Y.Z
+npm publish --access public
+npm view @submitgenie/badges version dist-tags
+```
+
+`prepublishOnly` refuses the release while the pinned keys are placeholders or the test key, or
+while the version does not fit the server's grammar (at most 4 digits per part; prereleases use
+dots, e.g. `rc.1`, never `rc-1`). An already published version cannot be overwritten: bump the
+version instead, and use `npm deprecate` for a bad release.
+
+For a manual approval gate, use staged publishing instead. It needs npm 11.15 or later:
+
+```sh
+npm install --global npm@^11   # npm 12 needs Node.js 24.15 or later
+npm stage publish --access public
+# on the npm website: the package → Staged Packages → Approve → 2FA
+# or: npm stage list @submitgenie/badges && npm stage approve <stage-id>
+```
+
+Nothing is installable until you approve the staged version. Pushing a `v*.*.*` tag triggers
+`.github/workflows/release.yml`, which runs the same checks and **stages** the version through npm
+trusted publishing (OIDC); it does not publish it live, and the trusted publisher has to be
+configured on npmjs.com first. See [RELEASING.md](https://github.com/submitgenie/badges/blob/main/RELEASING.md).
+
 ## License
 
 MIT, Copyright (c) 2026 Adeptus Innovatio SL. See [LICENSE](LICENSE).
