@@ -12,7 +12,7 @@ The server leaves out, and reports, anything that would fail them.
 
 `GET {apiUrl}/badge/{project}/wall/v1`
 
-- `apiUrl` defaults to `https://api.submitgenie.com`. Trailing slashes are stripped. It must be
+- `apiUrl` defaults to `https://submitgenie.com/api/submitgenie`. Trailing slashes are stripped. It must be
   `https:`, or `http:` only for `localhost`, `127.0.0.1` or `[::1]`. No credentials, query or hash.
 - `project` is the project's public id: a UUID, sent lowercase.
 - Headers the package sends: `Accept: application/json` and

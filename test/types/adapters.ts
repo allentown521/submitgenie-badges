@@ -10,7 +10,7 @@ import type {
 } from "../../astro/index.js";
 import type { BadgeWallProps as ReactProps } from "@submitgenie/badges/react";
 import type { BadgeWall as VueBadgeWall, BadgeWallProps as VueProps } from "@submitgenie/badges/vue";
-import type { FetchWallOptions, Layout, Wall } from "../../dist/index.js";
+import type { BadgeSize, BadgeStyle, FetchWallOptions, Layout, Wall } from "../../dist/index.js";
 import type {
   BadgeWall as SvelteBadgeWall,
   BadgeWallProps as SvelteProps,
@@ -24,6 +24,8 @@ type Expect<T extends true> = T;
 export type Checks = [
   Expect<Equal<SvelteProps["wall"], Wall | null | undefined>>,
   Expect<Equal<SvelteProps["layout"], Layout | undefined>>,
+  Expect<Equal<SvelteProps["style"], BadgeStyle | undefined>>,
+  Expect<Equal<SvelteProps["size"], BadgeSize | undefined>>,
   Expect<Equal<SvelteProps["class"], string | undefined>>,
   Expect<Equal<SvelteProps["nonce"], string | undefined>>,
   Expect<Equal<typeof SvelteBadgeWall, Component<SvelteProps>>>,

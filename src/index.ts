@@ -15,6 +15,8 @@ export { verifyEnvelope } from "./verify.js";
 export { VERSION } from "./version.js";
 export type {
   BadgeKind,
+  BadgeSize,
+  BadgeStyle,
   FetchWallOptions,
   Framework,
   Layout,

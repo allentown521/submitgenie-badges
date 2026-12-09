@@ -586,8 +586,8 @@ describe("options", () => {
   });
 
   test.each([
-    ["https://api.submitgenie.com", "https://api.submitgenie.com"],
-    ["https://API.SubmitGenie.com///", "https://api.submitgenie.com"],
+    ["https://submitgenie.com/api/submitgenie", "https://submitgenie.com/api/submitgenie"],
+    ["https://SUBMITGENIE.com/api/submitgenie///", "https://submitgenie.com/api/submitgenie"],
     ["http://localhost:3001/", "http://localhost:3001"],
     ["http://127.0.0.1:3001", "http://127.0.0.1:3001"],
     ["http://[::1]:3001", "http://[::1]:3001"],
@@ -604,11 +604,11 @@ describe("options", () => {
 
   test.each([
     ["no apiUrl", {}],
-    ["the default apiUrl spelled with a slash", { apiUrl: "https://api.submitgenie.com/" }],
-    ["the default host with a trailing dot", { apiUrl: "https://api.submitgenie.com." }],
-    ["the default host in capitals", { apiUrl: "https://API.SubmitGenie.com" }],
-    ["the default host with a path", { apiUrl: "https://api.submitgenie.com/v1" }],
-    ["the default host on another port", { apiUrl: "https://api.submitgenie.com:8443" }],
+    ["the default apiUrl spelled with a slash", { apiUrl: "https://submitgenie.com/api/submitgenie/" }],
+    ["the default host with a trailing dot", { apiUrl: "https://submitgenie.com/api/submitgenie." }],
+    ["the default host in capitals", { apiUrl: "https://SUBMITGENIE.com/api/submitgenie" }],
+    ["the default host with a path", { apiUrl: "https://submitgenie.com/api/submitgenie/v1" }],
+    ["the default host on another port", { apiUrl: "https://submitgenie.com/api/submitgenie:8443" }],
   ])("refuses publicKeys with %s", async (_label, options) => {
     const t = setup();
     expect(await t.client.fetchWall({ project: PROJECT, publicKeys: KEYS, ...options })).toBeNull();
@@ -833,7 +833,7 @@ describe("the package's own fetchWall", () => {
   test("looks up globalThis.fetch on every call and shares memory through a global symbol", async () => {
     vi.useRealTimers();
     const project = "22222222-3333-4444-8555-666666666666";
-    const fake = vi.fn(async () => ok(envelopeFor({ project })));
+    const fake = vi.fn(async () => ok(envelopeFor({ project, issuedAt: Date.now() })));
     vi.stubGlobal("fetch", fake);
     const wall: Wall | null = await fetchWall({
       project,

@@ -3,7 +3,8 @@
 //
 // marquee (from 3 badges): a track of two identical lists; the second is the
 // aria-hidden loop copy. Badges repeat as aria-hidden fill items until the
-// list holds 8, so the strip never runs out. row: one list that wraps.
+// list holds 8, so the strip never runs out. focus: two identical lists, one
+// badge in view at a time, stepped by CSS. row: one list that wraps.
 //
 // What the package adds to a badge tree, and nothing else (CONTRACT.md 8):
 // loading="lazy" on an img without loading; the badge name as alt on an img
@@ -13,6 +14,10 @@
 import { CLASS, CSS, CUSTOM_BADGE_CLASS, ROOT_STYLE } from "./css.js";
 import { renderableBadges } from "./parse.js";
 import type { ViewNode, Wall, WallBadge, WallNode, WallRenderOptions } from "./types.js";
+
+/** The focus layout changes badge every `paceSeconds`, with a short floor. */
+export const FOCUS: { readonly paceSeconds: number; readonly minDurationSeconds: number } =
+  Object.freeze({ paceSeconds: 1.5, minDurationSeconds: 6 });
 import { VERSION } from "./version.js";
 
 /** The marquee's numbers. */
@@ -101,9 +106,13 @@ function layout(wall: unknown, options: unknown): ViewNode | null {
   const settings: WallRenderOptions =
     typeof options === "object" && options !== null ? (options as WallRenderOptions) : {};
 
-  const marquee = settings.layout !== "row" && badges.length >= MARQUEE.minBadges;
+  const focus = settings.layout === "focus";
+  const marquee = !focus && settings.layout !== "row" && badges.length >= MARQUEE.minBadges;
   const extra = typeof settings.className === "string" ? settings.className.trim() : "";
-  const rootClass = [CLASS.root, marquee ? CLASS.marquee : CLASS.row, extra]
+  const layoutClass = focus ? CLASS.focus : marquee ? CLASS.marquee : CLASS.row;
+  const styleClass = settings.style === "grayscale" ? CLASS.grayscale : "";
+  const sizeClass = settings.size === "sm" ? CLASS.sm : settings.size === "lg" ? CLASS.lg : "";
+  const rootClass = [CLASS.root, layoutClass, styleClass, sizeClass, extra]
     .filter((name) => name !== "")
     .join(" ");
   const rootAttrs: Array<readonly [string, string]> = [
@@ -113,7 +122,7 @@ function layout(wall: unknown, options: unknown): ViewNode | null {
   const nonce = typeof settings.nonce === "string" && settings.nonce !== "" ? settings.nonce : null;
   const style = element("style", nonce === null ? [] : [["nonce", nonce]], [CSS]);
 
-  if (!marquee) {
+  if (!focus && !marquee) {
     const list = element(
       "ul",
       [
@@ -126,10 +135,10 @@ function layout(wall: unknown, options: unknown): ViewNode | null {
   }
 
   const count = badges.length;
-  const groupLength = count * Math.ceil(MARQUEE.groupMin / count);
+  const groupLength = focus ? count : count * Math.ceil(MARQUEE.groupMin / count);
   const group = Array.from({ length: groupLength }, (_, index) => ({
     badge: badges[index % count] as WallBadge,
-    fill: index >= count,
+    fill: !focus && index >= count,
   }));
   const list = element(
     "ul",
@@ -148,11 +157,10 @@ function layout(wall: unknown, options: unknown): ViewNode | null {
     group.map(({ badge, fill }) => item(badge, true, fill)),
   );
   const track = element("div", [["class", CLASS.track]], [list, copy]);
-  const duration = Math.max(MARQUEE.minDurationSeconds, groupLength * MARQUEE.paceSeconds);
-  return element(
-    "div",
-    rootAttrs,
-    [style, track],
-    [...ROOT_STYLE, ["--sbm-wall-duration", `${duration}s`]],
-  );
+  const duration = focus
+    ? Math.max(FOCUS.minDurationSeconds, count * FOCUS.paceSeconds)
+    : Math.max(MARQUEE.minDurationSeconds, groupLength * MARQUEE.paceSeconds);
+  const vars: Array<readonly [string, string]> = [["--sbm-wall-duration", `${duration}s`]];
+  if (focus) vars.push(["--sbm-wall-steps", `${count}`]);
+  return element("div", rootAttrs, [style, track], [...ROOT_STYLE, ...vars]);
 }

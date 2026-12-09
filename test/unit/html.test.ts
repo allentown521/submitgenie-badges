@@ -13,7 +13,7 @@ import { FIXTURES, wallFixtures } from "../support/fixtures.js";
 type Node = DefaultTreeAdapterMap["childNode"];
 type Element = DefaultTreeAdapterMap["element"];
 
-const LAYOUTS: Layout[] = ["marquee", "row"];
+const LAYOUTS: Layout[] = ["marquee", "focus", "row"];
 
 /** Accepted walls that have badges to render, from the shared fixtures. */
 const rendered = wallFixtures().flatMap((fixture) => {

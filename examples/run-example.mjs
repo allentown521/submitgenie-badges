@@ -61,13 +61,16 @@ function childEnv(extra = {}) {
   return env;
 }
 
+const NPM = process.platform === "win32" ? "npm.cmd" : "npm";
+
 /** Runs a command to completion; stdout is returned when `capture` is set. */
 function run(command, commandArgs, { cwd, capture = false } = {}) {
   return new Promise((done, fail) => {
-    const child = spawn(command, commandArgs, {
+    const child = spawn(command === "npm" ? NPM : command, commandArgs, {
       cwd,
       env: childEnv(),
       stdio: capture ? ["ignore", "pipe", "inherit"] : "inherit",
+      shell: process.platform === "win32" && command === "npm",
     });
     let out = "";
     child.stdout?.on("data", (chunk) => (out += chunk));
@@ -82,11 +85,12 @@ function run(command, commandArgs, { cwd, capture = false } = {}) {
 
 /** Starts the app's server in its own process group, so stopping it stops its workers too. */
 function serve() {
-  const child = spawn("npm", ["start"], {
+  const child = spawn(NPM, ["start"], {
     cwd: appDir,
     env: childEnv({ PORT: String(APP_PORT), HOST: "127.0.0.1" }),
     stdio: "inherit",
     detached: true,
+    shell: process.platform === "win32",
   });
   return () => {
     try {

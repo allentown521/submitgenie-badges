@@ -5,6 +5,12 @@ All notable changes to `@submitgenie/badges` are listed here. The package follow
 
 ## Unreleased
 
+- Rebranded every user-facing string, asset name and fixture to SubmitGenie.
+- Added the `focus` layout: one badge at a time, stepped by CSS, with every badge still in the
+  server HTML.
+- Added `style` (`color`/`grayscale`) and `size` (`sm`/`md`/`lg`) render options across every
+  adapter and `wallToHtml`.
+
 ## 1.0.0 (2026-10-31)
 
 The first release.

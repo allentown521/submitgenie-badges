@@ -8,7 +8,7 @@ Put the badges on your homepage, usually in its footer: that is the page directo
 
 ## How it works
 
-- Your server asks `api.submitgenie.com` for your project's badge wall: the badges you installed in
+- Your server asks `submitgenie.com/api/submitgenie` for your project's badge wall: the badges you installed in
   SubmitGenie (ours, the directories', your own) as data, never as HTML.
 - The wall is signed. The package checks its Ed25519 signature against two public keys pinned in
   its code, then checks every badge against the [wall contract](CONTRACT.md): known tags,
@@ -174,9 +174,30 @@ const badgesHtml = wallToHtml(wall); // "" when there is no wall; every value is
 
 Bun, Deno and Cloudflare Workers run it too.
 
-## Still row instead of the scrolling strip
+## Pick a layout, style and size
 
-Add `layout="row"` to the component (or pass `{ layout: "row" }` to `wallToHtml`).
+The defaults are a scrolling `marquee` from three badges up, `color` and `md`. `focus` shows one
+badge at a time, stepping every 1.5 seconds with CSS only: every badge is still in the HTML the
+server sends. `row` stands still and wraps.
+
+```tsx
+<SubmitGenieBadges
+  project="YOUR_PROJECT_ID"
+  layout="focus"
+  style="grayscale"
+  size="sm"
+/>
+```
+
+For a Node server or any other framework, pass the same options to `wallToHtml`:
+
+```js
+const badgesHtml = wallToHtml(wall, { layout: "focus", style: "grayscale", size: "sm" });
+```
+
+`style` accepts `color` and `grayscale`; `size` accepts `sm`, `md` and `lg`. Both are presentational
+classes and CSS variables: no option turns on a script. All three layouts keep the same escaped
+links and the same self-check marker in the server HTML.
 
 ## Local backend (development only)
 
@@ -208,14 +229,16 @@ browser.
 | Option                                                          | On                              | Default                      | What it does                                                                                                             |
 | --------------------------------------------------------------- | ------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `project`                                                       | `fetchWall`, `SubmitGenieBadges` | required                     | Your project's public ID (a UUID).                                                                                       |
-| `apiUrl`                                                        | `fetchWall`, `SubmitGenieBadges` | `https://api.submitgenie.com` | Where walls come from: `https://`, or `http://` on `localhost`, `127.0.0.1` or `[::1]`.                                  |
+| `apiUrl`                                                        | `fetchWall`, `SubmitGenieBadges` | `https://submitgenie.com/api/submitgenie` | Where walls come from: `https://`, or `http://` on `localhost`, `127.0.0.1` or `[::1]`.                                  |
 | `revalidate`                                                    | `fetchWall`, `SubmitGenieBadges` | `60`                         | Seconds between background refreshes of the wall in memory, 15 to 60.                                                    |
 | `timeout`                                                       | `fetchWall`, `SubmitGenieBadges` | `2000`                       | Milliseconds a render waits for a wall, only while none is in memory, 100 to 10000.                                      |
 | `framework`                                                     | `fetchWall`, `SubmitGenieBadges` | the adapter or the runtime   | Your framework's name in the request: `next`, `nuxt`, `sveltekit`, `astro`, `react`, `vue`, `svelte`, `node`, and so on. |
-| `publicKeys`                                                    | `fetchWall`, `SubmitGenieBadges` | the pinned production keys   | `{ keyId: publicKey }` of a local or test backend. Refused for `api.submitgenie.com`.                                     |
+| `publicKeys`                                                    | `fetchWall`, `SubmitGenieBadges` | the pinned production keys   | `{ keyId: publicKey }` of a local or test backend. Refused for `submitgenie.com/api/submitgenie`.                                     |
 | `log`                                                           | `fetchWall`, `SubmitGenieBadges` | `console.warn`               | Where warnings go, one per problem until it clears. `false` silences them.                                               |
 | `wall`                                                          | `BadgeWall`, `wallToHtml`       | required                     | The wall from `fetchWall`. `null` or `undefined` renders nothing.                                                        |
-| `layout`                                                        | every renderer                  | `"marquee"`                  | `marquee` scrolls (from 3 badges up; fewer stand still), `row` stands still and wraps.                                   |
+| `layout`                                                        | every renderer                  | `"marquee"`                  | `marquee` scrolls (from 3 badges up; fewer stand still), `focus` shows one badge at a time, `row` stands still and wraps. |
+| `style`                                                         | every renderer                  | `"color"`                    | `color` or `grayscale`; a CSS filter, never a script.                                                                    |
+| `size`                                                          | every renderer                  | `"md"`                       | `sm`, `md` or `lg`; a preset width, gap and badge height.                                                               |
 | `className` (React, `wallToHtml`), `class` (Vue, Svelte, Astro) | every renderer                  | none                         | Extra classes on the wall's root element.                                                                                |
 | `nonce`                                                         | every renderer                  | none                         | A CSP nonce for the wall's `<style>` element.                                                                            |
 
@@ -264,7 +287,7 @@ exports only.
 
 ## What the package sends
 
-- One request, from your server: `GET https://api.submitgenie.com/badge/<project id>/wall/v1` with
+- One request, from your server: `GET https://submitgenie.com/api/submitgenie/badge/<project id>/wall/v1` with
   `Accept: application/json` and
   `User-Agent: submitgenie-badges/<version> (<framework>[; dev]; +https://submitgenie.com/badge-package)`.
 - So it tells us your project ID, the package version and your framework's name. `dev` marks a
@@ -373,7 +396,7 @@ Before you start:
 - Run `npm whoami` first. The logged-in account must be able to publish to the scope in
   `package.json`: for `@submitgenie/badges`, the `submitgenie` npm organization must exist and the
   account must be a member with publish rights. A personal scope such as `@allentown521/badges`
-  needs no organization. `package.json` is currently named `@submitator/badges`; if you publish
+  needs no organization. `package.json` is currently named `@submitgenie/badges`; if you publish
   under another scope, change `name` and the hardcoded references in the tests, scripts and
   `.github/workflows/release.yml` as well.
 - No npm token in the repository: `npm login` on the machine that publishes.

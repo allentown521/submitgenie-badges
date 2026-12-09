@@ -103,12 +103,12 @@ describe("the code says what CONTRACT.md says", () => {
 
   test("the defaults the docs print", () => {
     expect(DEFAULTS).toEqual({
-      apiUrl: "https://api.submitgenie.com",
+      apiUrl: "https://submitgenie.com/api/submitgenie",
       revalidateSeconds: 60,
       timeoutMs: 2000,
       wallTtlDays: 7,
     });
     expect(Object.isFrozen(DEFAULTS)).toBe(true);
-    expect(flat).toContain("`apiUrl` defaults to `https://api.submitgenie.com`");
+    expect(flat).toContain("`apiUrl` defaults to `https://submitgenie.com/api/submitgenie`");
   });
 });

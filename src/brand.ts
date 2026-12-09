@@ -10,7 +10,7 @@ export const UA_PRODUCT = "submitgenie-badges";
 export const DOCS_URL = "https://submitgenie.com/badge-package";
 
 /** Where the package fetches walls unless `apiUrl` says otherwise. */
-export const DEFAULT_API_URL = "https://api.submitgenie.com";
+export const DEFAULT_API_URL = "https://submitgenie.com/api/submitgenie";
 
 /** The prefix of every line the package logs. */
 export const LOG_PREFIX: string = `[${PACKAGE_NAME}]`;

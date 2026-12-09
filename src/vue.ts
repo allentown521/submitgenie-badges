@@ -9,14 +9,18 @@
 import { defineComponent, h, normalizeClass } from "vue";
 import type { DefineSetupFnComponent, VNode, VNodeChild } from "vue";
 import { layoutWall, styleText } from "./layout.js";
-import type { Layout, ViewNode, Wall } from "./types.js";
+import type { BadgeSize, BadgeStyle, Layout, ViewNode, Wall } from "./types.js";
 
 /** Props of BadgeWall. Pass `class` like on any element. */
 export interface BadgeWallProps {
   /** The wall from fetchWall. null or undefined renders nothing. */
   wall: Wall | null | undefined;
-  /** `marquee` (the default, from 3 badges up) or `row`. */
+  /** `marquee` (the default), `focus`, or `row`. */
   layout?: Layout | undefined;
+  /** `color` (the default) or `grayscale`. */
+  style?: BadgeStyle | undefined;
+  /** `sm`, `md` (the default) or `lg`. */
+  size?: BadgeSize | undefined;
   /** CSP nonce for the one `<style>` element. */
   nonce?: string | undefined;
 }
@@ -46,6 +50,8 @@ export const BadgeWall: DefineSetupFnComponent<BadgeWallProps> = defineComponent
       try {
         const view = layoutWall(props.wall, {
           layout: props.layout,
+          style: props.style,
+          size: props.size,
           className: normalizeClass(attrs["class"]),
           nonce: props.nonce,
         });
@@ -54,5 +60,5 @@ export const BadgeWall: DefineSetupFnComponent<BadgeWallProps> = defineComponent
         return null;
       }
     },
-  { name: "SubmitGenieBadgeWall", inheritAttrs: false, props: ["wall", "layout", "nonce"] },
+  { name: "SubmitGenieBadgeWall", inheritAttrs: false, props: ["wall", "layout", "style", "size", "nonce"] },
 );

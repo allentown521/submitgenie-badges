@@ -36,6 +36,11 @@ function elements(node: ViewNode): ViewNode[] {
   return [node, ...node.children.filter(isElement).flatMap(elements)];
 }
 
+/** Every link under `node`. */
+function linksOf(node: ViewNode): ViewNode[] {
+  return elements(node).filter((element) => element.tag === "a");
+}
+
 function parts(view: ViewNode | null) {
   if (view === null) throw new Error("no view");
   const [style, body] = view.children.filter(isElement);
@@ -104,6 +109,35 @@ describe("marquee", () => {
     expect(fills!.every((a) => attr(a, "tabindex") === "-1")).toBe(true);
     expect(links(copy!).every((a) => attr(a, "tabindex") === "-1")).toBe(true);
     expect(links(copy!)).toHaveLength(9);
+  });
+});
+
+describe("focus", () => {
+  test("shows one badge at a time with a stepped loop copy", () => {
+    const view = layoutWall(three(), { layout: "focus" });
+    const { track, list, copy } = parts(view);
+    expect(attr(view!, "class")).toBe("sbm-wall sbm-wall-focus");
+    expect(attr(track!, "class")).toBe("sbm-wall-track");
+    expect(list.children.filter(isElement)).toHaveLength(3);
+    expect(copy?.children.filter(isElement)).toHaveLength(3);
+    expect(copy?.attrs).toEqual([
+      ["class", "sbm-wall-list sbm-wall-copy"],
+      ["aria-hidden", "true"],
+    ]);
+    expect(view?.style).toEqual([
+      ["position", "relative"],
+      ["overflow", "hidden"],
+      ["contain", "paint"],
+      ["isolation", "isolate"],
+      ["--sbm-wall-duration", "6s"],
+      ["--sbm-wall-steps", "3"],
+    ]);
+  });
+
+  test("works with one badge and keeps the loop copy hidden from the tab order", () => {
+    const { list, copy } = parts(layoutWall(wallOf([selfLink()]), { layout: "focus" }));
+    expect(list.children.filter(isElement)).toHaveLength(1);
+    expect(linksOf(copy!).every((a) => attr(a, "tabindex") === "-1")).toBe(true);
   });
 });
 
@@ -247,6 +281,23 @@ describe("the root", () => {
     expect(attr(view, "class")).toBe("sbm-wall sbm-wall-marquee footer-badges");
     expect(parts(view).style.attrs).toEqual([["nonce", "r4nd0m"]]);
     expect(parts(layoutWall(three())).style.attrs).toEqual([]);
+  });
+
+  test("style and size add only the non-default classes", () => {
+    expect(attr(layoutWall(three(), { style: "grayscale", size: "sm" })!, "class")).toBe(
+      "sbm-wall sbm-wall-marquee sbm-wall-style-grayscale sbm-wall-size-sm",
+    );
+    expect(attr(layoutWall(three(), { style: "color", size: "lg" })!, "class")).toBe(
+      "sbm-wall sbm-wall-marquee sbm-wall-size-lg",
+    );
+    expect(attr(layoutWall(three(), { style: "color", size: "md" })!, "class")).toBe(
+      "sbm-wall sbm-wall-marquee",
+    );
+  });
+
+  test("unknown style and size values are ignored", () => {
+    const unknown = { style: "sepia", size: "xl" } as unknown as { style: "color"; size: "md" };
+    expect(attr(layoutWall(three(), unknown)!, "class")).toBe("sbm-wall sbm-wall-marquee");
   });
 
   test("the CSS holds no < > & or quote, so every framework writes it as is", () => {

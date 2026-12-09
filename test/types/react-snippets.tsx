@@ -37,7 +37,7 @@ export function PagesHome({ wall }: { wall: Wall | null }) {
 export function Variants() {
   return (
     <>
-      <SubmitGenieBadges project="YOUR_PROJECT_ID" layout="row" />
+      <SubmitGenieBadges project="YOUR_PROJECT_ID" layout="focus" style="grayscale" size="sm" />
       <SubmitGenieBadges
         project="YOUR_PROJECT_ID"
         apiUrl="http://localhost:3001"

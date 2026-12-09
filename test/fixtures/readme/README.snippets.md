@@ -2,7 +2,7 @@
 
 These texts are the canon. The package README prints them verbatim. The app's Configure Badges page prints them
 with `YOUR_PROJECT_ID` replaced by the project's public id (and, only when the app's badge host is not
-`https://api.submitgenie.com`, the "Local backend" props added). The landing's /badge-package page prints them
+`https://submitgenie.com/api/submitgenie`, the "Local backend" props added). The landing's /badge-package page prints them
 verbatim with the `YOUR_PROJECT_ID` placeholder. FE and LD tests compare their texts with a copy of this file.
 
 Placement line (same words everywhere): "Put the badges on your homepage, usually in its footer: that is the page
@@ -142,9 +142,30 @@ const badgesHtml = wallToHtml(wall); // "" when there is no wall; every value is
 // Print badgesHtml inside your footer, in the HTML your server sends.
 ```
 
-## Still row instead of the scrolling strip
+## Pick a layout, style and size
 
-Add `layout="row"` to the component (or pass `{ layout: "row" }` to `wallToHtml`).
+The defaults are a scrolling `marquee` from three badges up, `color` and `md`. `focus` shows one
+badge at a time, stepping every 1.5 seconds with CSS only: every badge is still in the HTML the
+server sends. `row` stands still and wraps.
+
+```tsx
+<SubmitGenieBadges
+  project="YOUR_PROJECT_ID"
+  layout="focus"
+  style="grayscale"
+  size="sm"
+/>
+```
+
+For a Node server or any other framework, pass the same options to `wallToHtml`:
+
+```js
+const badgesHtml = wallToHtml(wall, { layout: "focus", style: "grayscale", size: "sm" });
+```
+
+`style` accepts `color` and `grayscale`; `size` accepts `sm`, `md` and `lg`. Both are presentational
+classes and CSS variables: no option turns on a script. All three layouts keep the same escaped
+links and the same self-check marker in the server HTML.
 
 ## Local backend (development only)
 

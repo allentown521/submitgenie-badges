@@ -103,7 +103,7 @@ export function selfPill(project = PROJECT) {
                       ["font-weight", "800"],
                       ["letter-spacing", "0.3px"],
                     ],
-                    c: ["SUBMITATOR"],
+                    c: ["SUBMITGENIE"],
                   },
                 ],
               },
@@ -130,7 +130,7 @@ export function selfLink(project = PROJECT) {
           rel: "noopener noreferrer",
           title: "Featured on SubmitGenie",
         },
-        c: ["Featured on SUBMITATOR"],
+        c: ["Featured on SUBMITGENIE"],
       },
     ],
   };

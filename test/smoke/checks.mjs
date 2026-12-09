@@ -99,7 +99,7 @@ export async function runChecks(pkg, context) {
   await check("wallToHtml writes every rendered fixture byte for byte", () => {
     const walls = new Map(context.walls.map((fixture) => [fixture.name, fixture]));
     for (const [file, expected] of Object.entries(context.rendered)) {
-      const [name, layout] = file.replace(/\.html$/, "").split(/\.(?=marquee$|row$)/);
+      const [name, layout] = file.replace(/\.html$/, "").split(/\.(?=marquee$|focus$|row$)/);
       const fixture = walls.get(name);
       if (fixture === undefined) fail(`${file}: no wall fixture`);
       const wall = pkg.parseWall(fixture.payload, {

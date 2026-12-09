@@ -135,12 +135,12 @@ export function inspectPage(html, { project, expected, negative = false }) {
       break;
     }
   }
-  if (hasClass(root, "sbm-wall-marquee")) {
+  if (hasClass(root, "sbm-wall-marquee") || hasClass(root, "sbm-wall-focus")) {
     const copies = inside.filter(
       (element) => element.tagName === "ul" && hasClass(element, "sbm-wall-copy"),
     );
     if (copies.length !== 1 || attr(copies[0], "aria-hidden") !== "true") {
-      problems.push("a marquee needs one aria-hidden loop copy (ul.sbm-wall-copy)");
+      problems.push("a scrolling wall needs one aria-hidden loop copy (ul.sbm-wall-copy)");
     }
   }
   for (const fill of inside.filter((element) => hasClass(element, "sbm-wall-fill"))) {

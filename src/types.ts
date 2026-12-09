@@ -71,7 +71,7 @@ export type Framework =
 export interface FetchWallOptions {
   /** Your project's public id (a UUID). Required. */
   project: string;
-  /** Where walls come from. Default `https://api.submitgenie.com`. */
+  /** Where walls come from. Default `https://submitgenie.com/api/submitgenie`. */
   apiUrl?: string | undefined;
   /** Seconds between background refreshes, 15 to 60. Default 60. */
   revalidate?: number | undefined;
@@ -89,11 +89,15 @@ export interface FetchWallOptions {
 }
 
 /** `marquee` scrolls (the default, from 3 badges up); `row` stands still and wraps. */
-export type Layout = "marquee" | "row";
+export type Layout = "marquee" | "focus" | "row";
+export type BadgeStyle = "color" | "grayscale";
+export type BadgeSize = "sm" | "md" | "lg";
 
 /** Options of every renderer. */
 export interface WallRenderOptions {
   layout?: Layout | undefined;
+  style?: BadgeStyle | undefined;
+  size?: BadgeSize | undefined;
   /** Extra classes for the root element. */
   className?: string | undefined;
   /** CSP nonce for the one `<style>` element. */

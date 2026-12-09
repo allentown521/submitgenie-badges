@@ -110,9 +110,9 @@ describe("mock wall server", () => {
 });
 
 describe("check-html", () => {
-  test("a page with the good wall passes every check, as marquee and as row", async () => {
+  test("a page with the good wall passes every check, as marquee, focus and row", async () => {
     const wall = await fetchFromMock(PROJECTS.good);
-    for (const layout of ["marquee", "row"] as const) {
+    for (const layout of ["marquee", "focus", "row"] as const) {
       const html = page(wallToHtml(wall, { layout }));
       expect(
         inspectPage(html, { project: PROJECTS.good, expected: expectedWall() }).problems,

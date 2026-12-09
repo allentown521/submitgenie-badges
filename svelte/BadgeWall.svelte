@@ -6,8 +6,15 @@
   import Node from "./Node.svelte";
 
   /** @type {import("./index.js").BadgeWallProps} */
-  let { wall, layout = undefined, class: className = undefined, nonce = undefined } = $props();
+  let {
+    wall,
+    layout = undefined,
+    style = undefined,
+    size = undefined,
+    class: className = undefined,
+    nonce = undefined,
+  } = $props();
 
-  const view = $derived(layoutWall(wall, { layout, className, nonce }));
+  const view = $derived(layoutWall(wall, { layout, style, size, className, nonce }));
 </script>
 {#if view}<Node node={view} />{/if}

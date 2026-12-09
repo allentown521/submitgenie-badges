@@ -8,7 +8,7 @@
 
 export const PUBLIC_KEYS: Readonly<Record<string, string>> = Object.freeze({
   // Primary: signs every wall (its seed is Koyeb's BADGE_WALL_SIGNING_KEY).
-  "k202611-a": "cZ9kHN37kpohJeeYqIoUBOBY2Km05ZAjVclHOuptGbk",
+  "k202611-a": "MhSpsv_qu2CnaD9UYBWiUOrr0iDJQWQ-X7kPtFaSKec",
   // Backup: kept offline by the owner; the server switches to it if the primary leaks.
-  "k202611-b": "0MkT61zlC2Pkcs3W0VV3lXD7AV8hzTicQnlUgkYt5o8",
+  "k202611-b": "jA4Hi0hZo2WGL21Lt9iDkt3XwHFUkmqo1B41znVkCFM",
 });

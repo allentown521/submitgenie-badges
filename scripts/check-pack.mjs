@@ -16,9 +16,11 @@ const root = new URL("../", import.meta.url);
 
 /** The paths `npm pack` would ship, from `npm pack --dry-run --json`. */
 export function packedPaths() {
-  const out = execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+  const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+  const out = execFileSync(npm, ["pack", "--dry-run", "--json", "--ignore-scripts"], {
     cwd: root,
     encoding: "utf8",
+    shell: process.platform === "win32",
   });
   const [entry] = JSON.parse(out);
   return entry.files.map((file) => file.path).sort();

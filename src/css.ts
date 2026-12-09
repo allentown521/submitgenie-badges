@@ -24,34 +24,50 @@ export const ROOT_STYLE: ReadonlyArray<readonly [string, string]> = Object.freez
 export const CLASS: {
   readonly root: "sbm-wall";
   readonly marquee: "sbm-wall-marquee";
+  readonly focus: "sbm-wall-focus";
   readonly row: "sbm-wall-row";
   readonly track: "sbm-wall-track";
   readonly list: "sbm-wall-list";
   readonly item: "sbm-wall-item";
   readonly copy: "sbm-wall-copy";
   readonly fill: "sbm-wall-fill";
+  readonly grayscale: "sbm-wall-style-grayscale";
+  readonly sm: "sbm-wall-size-sm";
+  readonly lg: "sbm-wall-size-lg";
 } = Object.freeze({
   root: "sbm-wall",
   marquee: "sbm-wall-marquee",
+  focus: "sbm-wall-focus",
   row: "sbm-wall-row",
   track: "sbm-wall-track",
   list: "sbm-wall-list",
   item: "sbm-wall-item",
   copy: "sbm-wall-copy",
   fill: "sbm-wall-fill",
+  grayscale: "sbm-wall-style-grayscale",
+  sm: "sbm-wall-size-sm",
+  lg: "sbm-wall-size-lg",
 });
 
 /** The class of the wrapper around custom badges; the directory badge check skips it. */
 export const CUSTOM_BADGE_CLASS = "sbm-cb";
 
 export const CSS: string = [
-  ".sbm-wall{position:relative;display:block;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;contain:paint;isolation:isolate;direction:ltr;--sbm-wall-gap:16px}",
+  ".sbm-wall{position:relative;display:block;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;contain:paint;isolation:isolate;direction:ltr;--sbm-wall-gap:16px;--sbm-wall-width:220px;--sbm-wall-badge-height:40px}",
   ".sbm-wall .sbm-wall-track{display:flex;width:max-content;animation:sbm-wall-scroll var(--sbm-wall-duration,40s) linear infinite;will-change:transform}",
   ".sbm-wall .sbm-wall-list{display:flex;flex:none;align-items:center;margin:0;padding:6px 4px;list-style:none}",
   ".sbm-wall .sbm-wall-item{display:flex;flex:none;align-items:center;margin:0 var(--sbm-wall-gap) 0 0;padding:0;list-style:none}",
   ".sbm-wall-marquee .sbm-wall-item img{max-width:none}",
+  ".sbm-wall-focus{width:var(--sbm-wall-width,220px)}",
+  ".sbm-wall-focus .sbm-wall-item{box-sizing:border-box;width:var(--sbm-wall-width,220px);justify-content:center;margin:0}",
+  ".sbm-wall-focus .sbm-wall-item img{max-width:100%;max-height:var(--sbm-wall-badge-height,40px)}",
+  ".sbm-wall-focus .sbm-wall-track{animation:sbm-wall-focus var(--sbm-wall-duration,12s) steps(var(--sbm-wall-steps,8),end) infinite}",
+  ".sbm-wall-style-grayscale img,.sbm-wall-style-grayscale svg{filter:grayscale(1)}",
+  ".sbm-wall-size-sm{--sbm-wall-width:150px;--sbm-wall-gap:8px;--sbm-wall-badge-height:28px}",
+  ".sbm-wall-size-lg{--sbm-wall-width:300px;--sbm-wall-gap:24px;--sbm-wall-badge-height:56px}",
   ".sbm-wall:hover .sbm-wall-track,.sbm-wall:focus-within .sbm-wall-track{animation-play-state:paused}",
   "@keyframes sbm-wall-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
+  "@keyframes sbm-wall-focus{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
   ".sbm-wall-row .sbm-wall-list{flex-wrap:wrap;row-gap:var(--sbm-wall-gap)}",
-  "@media print,(prefers-reduced-motion:reduce){.sbm-wall .sbm-wall-track{display:block;width:auto;animation:none}.sbm-wall .sbm-wall-list{flex-wrap:wrap;row-gap:var(--sbm-wall-gap)}.sbm-wall .sbm-wall-copy,.sbm-wall .sbm-wall-fill{display:none}}",
+  "@media print,(prefers-reduced-motion:reduce){.sbm-wall .sbm-wall-track{display:block;width:auto;animation:none}.sbm-wall .sbm-wall-list{flex-wrap:wrap;row-gap:var(--sbm-wall-gap)}.sbm-wall .sbm-wall-copy,.sbm-wall .sbm-wall-fill{display:none}.sbm-wall-focus{width:100%}.sbm-wall-focus .sbm-wall-item{width:auto;justify-content:flex-start;margin:0 var(--sbm-wall-gap) 0 0}}",
 ].join("");

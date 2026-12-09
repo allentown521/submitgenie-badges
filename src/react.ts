@@ -75,8 +75,8 @@ function toReact(node: ViewNode | string): ReactNode {
  */
 export function BadgeWall(props: BadgeWallProps): ReactElement | null {
   try {
-    const { wall, layout, className, nonce } = props;
-    const view = layoutWall(wall, { layout, className, nonce });
+    const { wall, layout, style, size, className, nonce } = props;
+    const view = layoutWall(wall, { layout, style, size, className, nonce });
     return view === null ? null : (toReact(view) as ReactElement);
   } catch {
     return null;
@@ -90,12 +90,12 @@ export function BadgeWall(props: BadgeWallProps): ReactElement | null {
  */
 export async function SubmitGenieBadges(props: SubmitGenieBadgesProps): Promise<ReactElement | null> {
   try {
-    const { layout, className, nonce, ...options } = props;
+    const { layout, style, size, className, nonce, ...options } = props;
     const wall = await fetchWall({
       ...options,
       framework: options.framework ?? (isNext() ? "next" : "react"),
     });
-    return wall === null ? null : createElement(BadgeWall, { wall, layout, className, nonce });
+    return wall === null ? null : createElement(BadgeWall, { wall, layout, style, size, className, nonce });
   } catch {
     return null;
   }

@@ -15,7 +15,7 @@ import { wallFixtures } from "./fixtures.js";
 type Node = DefaultTreeAdapterMap["childNode"];
 type Element = DefaultTreeAdapterMap["element"];
 
-export const LAYOUTS: Layout[] = ["marquee", "row"];
+export const LAYOUTS: Layout[] = ["marquee", "focus", "row"];
 
 /** Every accepted wall of the shared fixtures that has badges, by fixture name. */
 export const WALLS: ReadonlyMap<string, Wall> = new Map(

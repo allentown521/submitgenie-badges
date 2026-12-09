@@ -16,8 +16,8 @@ in `src/keys.ts`. Public keys are base64url without padding of the raw 32-byte k
 
 | keyId            | Role                                                           | Public key                                    |
 | ---------------- | -------------------------------------------------------------- | --------------------------------------------- |
-| `k202611-a`      | Production primary: signs every wall                           | `cZ9kHN37kpohJeeYqIoUBOBY2Km05ZAjVclHOuptGbk` |
-| `k202611-b`      | Production backup: kept offline, used if the primary leaks     | `0MkT61zlC2Pkcs3W0VV3lXD7AV8hzTicQnlUgkYt5o8` |
+| `k202611-a`      | Production primary: signs every wall                           | `MhSpsv_qu2CnaD9UYBWiUOrr0iDJQWQ-X7kPtFaSKec` |
+| `k202611-b`      | Production backup: kept offline, used if the primary leaks     | `jA4Hi0hZo2WGL21Lt9iDkt3XwHFUkmqo1B41znVkCFM` |
 | `test-rfc8032-1` | Tests and local development only, never accepted in production | `11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo` |
 
 The owner generated the production keys once, on 2026-10-31 (RELEASING.md). The release check
@@ -27,7 +27,7 @@ test key.
 `test-rfc8032-1` is the key of RFC 8032 section 7.1, TEST 1: public on purpose, so anyone can
 check the test vector (`test/fixtures/contract-v1/vector.json`). The package accepts a key it
 does not pin only through the `publicKeys` option, and refuses that option for our production API:
-no `apiUrl`, or any `apiUrl` on `api.submitgenie.com` (with a path, a port or a trailing dot too).
+no `apiUrl`, or any `apiUrl` on `submitgenie.com/api/submitgenie` (with a path, a port or a trailing dot too).
 
 ## What the package trusts, and what it does not
 
