@@ -61,6 +61,10 @@ export const CSS: string = [
   ".sbm-wall-focus{width:var(--sbm-wall-width,220px)}",
   ".sbm-wall-focus .sbm-wall-item{box-sizing:border-box;width:var(--sbm-wall-width,220px);justify-content:center;margin:0}",
   ".sbm-wall-focus .sbm-wall-item img{max-width:100%;max-height:var(--sbm-wall-badge-height,40px)}",
+  // Focus clamps the root to one badge's width, so the list's 4px side padding
+  // pushed the badge past the clipped edge and cut 4px off its right side: a
+  // badge's own frame lost its right border. The marquee keeps the padding.
+  ".sbm-wall-focus .sbm-wall-list{padding-left:0;padding-right:0}",
   ".sbm-wall-focus .sbm-wall-track{animation:sbm-wall-focus var(--sbm-wall-duration,12s) steps(var(--sbm-wall-steps,8),end) infinite}",
   ".sbm-wall-style-grayscale img,.sbm-wall-style-grayscale svg{filter:grayscale(1)}",
   ".sbm-wall-size-sm{--sbm-wall-width:150px;--sbm-wall-gap:8px;--sbm-wall-badge-height:28px}",

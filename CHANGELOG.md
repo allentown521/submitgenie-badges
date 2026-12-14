@@ -3,6 +3,13 @@
 All notable changes to `@submitgenie/badges` are listed here. The package follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.1.1 (2026-12-14)
+
+- Fixed the `focus` layout clipping the right edge of every badge. The strip was clamped to one
+  badge's width while its list kept 4px of side padding, so `overflow: hidden` cut the last 4px:
+  a badge with its own frame lost that right border and its rounded corner. The list now drops
+  the side padding in `focus` only; the `marquee` layout keeps it for scroll breathing room.
+
 ## Unreleased
 
 - Rebranded every user-facing string, asset name and fixture to SubmitGenie.
