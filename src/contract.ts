@@ -42,7 +42,7 @@ export interface Limits {
 export const LIMITS: Limits = Object.freeze({
   bodyBytes: 1_048_576,
   payloadBytes: 524_288,
-  badges: 200,
+  badges: 500,
   rootNodes: 16,
   nodesPerBadge: 300,
   depth: 16,

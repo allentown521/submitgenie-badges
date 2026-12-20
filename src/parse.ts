@@ -415,7 +415,7 @@ export function parseWallDetailed(payload: string, options: ParseOptions): Parse
   if (expires - issued > LIFETIME_MICROS) return fail("lifetime", "the wall lives over 8 days");
   const now = options.now !== undefined && Number.isFinite(options.now) ? options.now : Date.now();
   if (BigInt(Math.floor(now)) * 1000n >= expires) return fail("expired", "the wall has expired");
-  if (badges.length > LIMITS.badges) return fail("limits", "the wall has more than 200 badges");
+  if (badges.length > LIMITS.badges) return fail("limits", `the wall has more than ${LIMITS.badges} badges`);
 
   const kept: WallBadge[] = [];
   const skips: Skip[] = [];

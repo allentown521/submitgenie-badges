@@ -26,7 +26,7 @@ it. Never edit it by hand: regenerate it together with the backend copy.
   `payload` (not JSON, or not exactly the five keys with the right types),
   `version`, `project`, `timestamps` (malformed, impossible, or `issuedAt`
   not before `expiresAt`), `lifetime` (over 8 days), `expired`, `limits`
-  (over 200 badges).
+  (over 500 badges).
 - `hand-*.json` are hand-written by the package: `node scripts/write-fixtures.mjs`
   builds them from `scripts/fixture-cases.mjs`, and a unit test checks that
   they match. `hand-skips.json` holds one bad badge per badge-level rule; the

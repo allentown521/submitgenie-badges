@@ -339,10 +339,10 @@ describe("wall-level rules", () => {
     expect(parse([selfLink()], {}, Date.parse("2026-10-31T00:00:00Z")).ok).toBe(true);
   });
 
-  test("200 badges pass, 201 refuse the wall", () => {
+  test("500 badges pass, 501 refuse the wall", () => {
     const badges = (n: number) => Array.from({ length: n }, () => selfLink());
-    expect(parse(badges(200)).ok).toBe(true);
-    expect(parse(badges(201))).toMatchObject({ ok: false, reason: "limits" });
+    expect(parse(badges(500)).ok).toBe(true);
+    expect(parse(badges(501))).toMatchObject({ ok: false, reason: "limits" });
   });
 
   test("v must be the number 1", () => {
@@ -446,7 +446,7 @@ describe("renderableBadges: the render guard", () => {
     ["a string", "wall"],
     ["no badges", { v: 1 }],
     ["v 2", { v: 2, badges: [] }],
-    ["201 badges", { v: 1, badges: Array.from({ length: LIMITS.badges + 1 }, () => selfLink()) }],
+    ["501 badges", { v: 1, badges: Array.from({ length: LIMITS.badges + 1 }, () => selfLink()) }],
   ])("gives null for %s", (_label, value) => {
     expect(renderableBadges(value)).toBeNull();
   });

@@ -83,7 +83,7 @@ describe("the code says what CONTRACT.md says", () => {
     expect(LIMITS).toEqual({
       bodyBytes: 1_048_576,
       payloadBytes: 524_288,
-      badges: 200,
+      badges: 500,
       rootNodes: 16,
       nodesPerBadge: 300,
       depth: 16,
@@ -96,7 +96,7 @@ describe("the code says what CONTRACT.md says", () => {
       host: 253,
       wallLifetimeMs: 8 * 86_400_000,
     });
-    for (const figure of ["524,288", "1,048,576", "at most 200", "300 (package)", "at most 64"]) {
+    for (const figure of ["524,288", "1,048,576", "at most 500", "300 (package)", "at most 64"]) {
       expect(flat).toContain(figure);
     }
   });

@@ -73,8 +73,8 @@ A JSON object with exactly these keys, in this order when the server writes them
   The server writes whole seconds: `issuedAt` = when the cached body was built (up to about 5 minutes
   before it is served), `expiresAt` = `issuedAt` + 7 days.
   The package requires `issuedAt < expiresAt`, `expiresAt - issuedAt <= 8 days` and `now < expiresAt`.
-- `badges`: an array. The server sends at most 150, the package accepts at most 200. The server drops
-  trailing badges (reported as `over_limit`, custom badges go first because they come last) so the payload
+- `badges`: an array. The server sends at most 500, the package accepts at most 500. The server drops
+  trailing badges (reported as `limits`, custom badges go first because they come last) so the payload
   never exceeds 524,288 bytes.
   Order: the self badge first, then directory badges in install order, then custom badges in creation order.
 
@@ -139,7 +139,7 @@ and the server keeps each tree's JSON at most 8192 bytes.
 
 - **Wall level**, render no new wall and keep the last good one until its `expiresAt`: body over the cap,
   not JSON, envelope shape, unknown `keyId`, bad signature, payload not JSON or shaped wrong, `v` not 1,
-  project mismatch, bad or expired timestamps, lifetime over 8 days, more than 200 badges.
+  project mismatch, bad or expired timestamps, lifetime over 8 days, more than 500 badges.
 - **Badge level**, skip that badge and keep the others in order: any rule of sections 5 and 6 on `kind`,
   `tree`, nodes, attributes, styles, structure or limits.
 - **Lenient fields**, drop the field and keep the badge: a malformed `id`, `name` or `host`.

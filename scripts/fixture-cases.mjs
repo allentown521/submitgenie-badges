@@ -946,7 +946,7 @@ export const WALL_CASES = [
   },
   {
     name: "hand-reject-too-many-badges",
-    payload: wall([selfLink(), ...tinyBadges(200)]),
+    payload: wall([selfLink(), ...tinyBadges(500)]),
     expect: { ok: false, reason: "limits", ids: [], skipped: 0 },
   },
 ];
